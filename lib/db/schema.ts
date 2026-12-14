@@ -1,4 +1,4 @@
-import { pgTable, serial, text, timestamp, decimal, integer, boolean, date } from "drizzle-orm/pg-core"
+import { pgTable, serial, text, timestamp, decimal, integer, boolean, date, jsonb, unique } from "drizzle-orm/pg-core"
 import { relations } from "drizzle-orm"
 
 export const companyProfile = pgTable("company_profile", {
@@ -391,3 +391,59 @@ export type RecurringItem = typeof recurringItems.$inferSelect
 export type NewRecurringItem = typeof recurringItems.$inferInsert
 export type RecurringItemProject = typeof recurringItemProjects.$inferSelect
 export type RecurringBooking = typeof recurringBookings.$inferSelect
+
+// ─── Terugkerende facturen ───────────────────────────────────────────────────
+
+export interface RecurringInvoiceLine {
+  description: string
+  quantity: string
+  unit: string
+  unitPrice: string
+  btwPercentage: string
+}
+
+export const recurringInvoices = pgTable("recurring_invoices", {
+  id: serial("id").primaryKey(),
+  customerId: integer("customer_id").notNull().references(() => customers.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  lines: jsonb("lines").$type<RecurringInvoiceLine[]>().notNull(),
+  frequency: text("frequency").notNull(), // 'monthly' | 'quarterly' | 'yearly'
+  nextRunDate: date("next_run_date").notNull(),
+  anchorDay: integer("anchor_day").notNull(), // gewenste dag van de maand
+  endDate: date("end_date"),
+  recipientEmail: text("recipient_email"), // leeg = e-mailadres van de klant
+  autoSend: boolean("auto_send").notNull().default(false),
+  active: boolean("active").notNull().default(true),
+  lastError: text("last_error"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+})
+
+// Eén rij per periode; de unieke sleutel voorkomt dubbele facturen.
+export const recurringInvoiceRuns = pgTable(
+  "recurring_invoice_runs",
+  {
+    id: serial("id").primaryKey(),
+    recurringInvoiceId: integer("recurring_invoice_id").notNull().references(() => recurringInvoices.id, { onDelete: "cascade" }),
+    periodDate: date("period_date").notNull(),
+    invoiceId: integer("invoice_id").references(() => invoices.id, { onDelete: "set null" }),
+    sendError: text("send_error"),
+    claimedAt: timestamp("claimed_at").notNull().defaultNow(),
+  },
+  (t) => [unique("recurring_invoice_runs_period_unique").on(t.recurringInvoiceId, t.periodDate)]
+)
+
+export const recurringInvoicesRelations = relations(recurringInvoices, ({ one, many }) => ({
+  customer: one(customers, { fields: [recurringInvoices.customerId], references: [customers.id] }),
+  runs: many(recurringInvoiceRuns),
+}))
+
+export const recurringInvoiceRunsRelations = relations(recurringInvoiceRuns, ({ one }) => ({
+  recurringInvoice: one(recurringInvoices, {
+    fields: [recurringInvoiceRuns.recurringInvoiceId],
+    references: [recurringInvoices.id],
+  }),
+  invoice: one(invoices, { fields: [recurringInvoiceRuns.invoiceId], references: [invoices.id] }),
+}))
+
+export type RecurringInvoice = typeof recurringInvoices.$inferSelect

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button"
 import { Table, Thead, Tbody, Th, Tr, Td, EmptyState } from "@/components/ui/Table"
 import { formatCurrency, formatDate } from "@/lib/utils/formatters"
 import Link from "next/link"
-import { Plus, Receipt } from "lucide-react"
+import { Plus, Receipt, RefreshCcw } from "lucide-react"
 
 export const dynamic = "force-dynamic"
 
@@ -41,12 +41,20 @@ export default async function InvoicesPage() {
             </span>
           </p>
         </div>
-        <Link href="/invoices/new">
-          <Button>
-            <Plus size={16} />
-            Nieuwe factuur
-          </Button>
-        </Link>
+        <div className="flex gap-2">
+          <Link href="/invoices/recurring">
+            <Button variant="secondary">
+              <RefreshCcw size={16} />
+              Terugkerend
+            </Button>
+          </Link>
+          <Link href="/invoices/new">
+            <Button>
+              <Plus size={16} />
+              Nieuwe factuur
+            </Button>
+          </Link>
+        </div>
       </div>
 
       <Card>
