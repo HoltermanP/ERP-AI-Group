@@ -188,15 +188,15 @@ export function HoursScheduleGrid({ employees, saving, onSave }: Props) {
   }
 
   const inputStyle: React.CSSProperties = {
-    background: "#0A0A0B",
-    border: "1px solid #1E2130",
-    color: "#F4F6FA",
+    background: "var(--bg)",
+    border: "1px solid var(--border)",
+    color: "var(--text)",
     borderRadius: "6px",
     padding: "6px 10px",
     fontSize: "13px",
     outline: "none",
   }
-  const label = (text: string) => <label className="text-xs" style={{ color: "#6B82A8" }}>{text}</label>
+  const label = (text: string) => <label className="text-xs" style={{ color: "var(--muted)" }}>{text}</label>
 
   return (
     <div className="space-y-4">
@@ -224,7 +224,7 @@ export function HoursScheduleGrid({ employees, saving, onSave }: Props) {
       </div>
 
       {/* Verdelen */}
-      <div className="rounded-md p-3 space-y-3" style={{ background: "#0F1014", border: "1px solid #1E2130" }}>
+      <div className="rounded-lg p-3 space-y-3" style={{ background: "var(--surface-2)", border: "1px solid var(--border)" }}>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 items-end">
           <div className="space-y-1">
             {label("Totaal te verdelen uren")}
@@ -248,9 +248,9 @@ export function HoursScheduleGrid({ employees, saving, onSave }: Props) {
                   onClick={() => setWorkDays((prev) => prev.map((v, j) => (j === i ? !v : v)))}
                   className="px-2.5 py-1.5 rounded text-xs font-medium"
                   style={{
-                    background: workDays[i] ? "#2D6FE8" : "#16161C",
-                    color: workDays[i] ? "#fff" : "#6B82A8",
-                    border: "1px solid #1E2130",
+                    background: workDays[i] ? "var(--accent)" : "var(--surface-2)",
+                    color: workDays[i] ? "#fff" : "var(--muted)",
+                    border: "1px solid var(--border)",
                   }}
                 >
                   {d}
@@ -274,17 +274,17 @@ export function HoursScheduleGrid({ employees, saving, onSave }: Props) {
 
       {/* Grid */}
       {weeks.length === 0 ? (
-        <p className="text-sm" style={{ color: "#FF6B6B" }}>Kies een geldige periode.</p>
+        <p className="text-sm" style={{ color: "var(--danger)" }}>Kies een geldige periode.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm" style={{ borderCollapse: "separate", borderSpacing: 0 }}>
             <thead>
               <tr>
-                <th className="text-left text-xs font-medium px-2 py-1.5" style={{ color: "#6B82A8" }}>Week</th>
+                <th className="text-left text-xs font-medium px-2 py-1.5" style={{ color: "var(--muted)" }}>Week</th>
                 {DAY_LABELS.map((d) => (
-                  <th key={d} className="text-center text-xs font-medium px-1 py-1.5" style={{ color: "#6B82A8" }}>{d}</th>
+                  <th key={d} className="text-center text-xs font-medium px-1 py-1.5" style={{ color: "var(--muted)" }}>{d}</th>
                 ))}
-                <th className="text-right text-xs font-medium px-2 py-1.5" style={{ color: "#6B82A8" }}>Totaal</th>
+                <th className="text-right text-xs font-medium px-2 py-1.5" style={{ color: "var(--muted)" }}>Totaal</th>
               </tr>
             </thead>
             <tbody>
@@ -293,8 +293,8 @@ export function HoursScheduleGrid({ employees, saving, onSave }: Props) {
                 return (
                   <tr key={toIso(week[0])}>
                     <td className="px-2 py-1 whitespace-nowrap">
-                      <span className="text-xs font-mono" style={{ color: "#4B8EFF" }}>wk {isoWeekNumber(week[0])}</span>
-                      <span className="text-xs ml-1.5" style={{ color: "#6B82A8" }}>
+                      <span className="text-xs font-mono" style={{ color: "var(--accent-text)" }}>wk {isoWeekNumber(week[0])}</span>
+                      <span className="text-xs ml-1.5" style={{ color: "var(--muted)" }}>
                         {week[0].getDate()}/{week[0].getMonth() + 1}
                       </span>
                     </td>
@@ -320,13 +320,13 @@ export function HoursScheduleGrid({ employees, saving, onSave }: Props) {
                               padding: "6px 4px",
                               minWidth: "52px",
                               opacity: active ? 1 : 0.25,
-                              borderColor: isToday ? "#2D6FE8" : cells[iso] ? "#2DD68A55" : "#1E2130",
+                              borderColor: isToday ? "var(--accent)" : cells[iso] ? "color-mix(in srgb, var(--success) 40%, transparent)" : "var(--border)",
                             }}
                           />
                         </td>
                       )
                     })}
-                    <td className="px-2 py-1 text-right font-semibold whitespace-nowrap" style={{ color: weekTotal > 0 ? "#F4F6FA" : "#6B82A8" }}>
+                    <td className="px-2 py-1 text-right font-semibold whitespace-nowrap" style={{ color: weekTotal > 0 ? "var(--text)" : "var(--muted)" }}>
                       {formatNumber(weekTotal)} u
                     </td>
                   </tr>
@@ -338,17 +338,17 @@ export function HoursScheduleGrid({ employees, saving, onSave }: Props) {
       )}
 
       {/* Samenvatting + opslaan */}
-      <div className="flex items-center justify-between gap-4 flex-wrap pt-2" style={{ borderTop: "1px solid #1E2130" }}>
-        <div className="text-sm" style={{ color: "#6B82A8" }}>
-          <span className="font-semibold" style={{ color: "#F4F6FA" }}>{formatNumber(gridTotal)} u</span>
+      <div className="flex items-center justify-between gap-4 flex-wrap pt-2" style={{ borderTop: "1px solid var(--border)" }}>
+        <div className="text-sm" style={{ color: "var(--muted)" }}>
+          <span className="font-semibold" style={{ color: "var(--text)" }}>{formatNumber(gridTotal)} u</span>
           {" "}op {filledDays} {filledDays === 1 ? "dag" : "dagen"}
           {targetTotal > 0 && (
-            <span style={{ color: Math.abs(gridTotal - targetTotal) < 0.01 ? "#2DD68A" : "#F5A623" }}>
+            <span style={{ color: Math.abs(gridTotal - targetTotal) < 0.01 ? "var(--success)" : "var(--warning)" }}>
               {" "}· doel {formatNumber(targetTotal)} u
               {Math.abs(gridTotal - targetTotal) >= 0.01 && ` (${gridTotal > targetTotal ? "+" : ""}${formatNumber(gridTotal - targetTotal)})`}
             </span>
           )}
-          {error && <span className="ml-3" style={{ color: "#FF6B6B" }}>{error}</span>}
+          {error && <span className="ml-3" style={{ color: "var(--danger)" }}>{error}</span>}
         </div>
         <Button type="button" size="sm" onClick={handleSave} disabled={saving || filledDays === 0} loading={saving}>
           <Save size={14} />Opslaan ({filledDays} {filledDays === 1 ? "regel" : "regels"})

@@ -16,8 +16,8 @@ export default async function ContactsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold" style={{ color: "#F4F6FA" }}>Contactmomenten</h1>
-        <p className="mt-1 text-sm" style={{ color: "#6B82A8" }}>
+        <h1 className="text-2xl font-bold" style={{ color: "var(--text)" }}>Contactmomenten</h1>
+        <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
           {contacts.length} contactmoment{contacts.length !== 1 ? "en" : ""} totaal
         </p>
       </div>
@@ -34,7 +34,7 @@ export default async function ContactsPage() {
         <>
           {followUpPending.length > 0 && (
             <div>
-              <h2 className="font-semibold text-sm mb-3" style={{ color: "#FF4D1C" }}>
+              <h2 className="font-semibold text-sm mb-3" style={{ color: "var(--cta)" }}>
                 Follow-ups vereist ({followUpPending.length})
               </h2>
               <div className="space-y-3">
@@ -42,7 +42,7 @@ export default async function ContactsPage() {
                   <div key={contact.id}>
                     <div className="flex items-center gap-2 mb-1">
                       <Link href={`/customers/${contact.customerId}`}>
-                        <span className="text-xs font-medium" style={{ color: "#4B8EFF" }}>
+                        <span className="text-xs font-medium" style={{ color: "var(--accent-text)" }}>
                           {contact.customer?.companyName}
                         </span>
                       </Link>
@@ -55,7 +55,7 @@ export default async function ContactsPage() {
           )}
 
           <div>
-            <h2 className="font-semibold text-sm mb-3" style={{ color: "#F4F6FA" }}>
+            <h2 className="font-semibold text-sm mb-3" style={{ color: "var(--text)" }}>
               Alle contactmomenten
             </h2>
             <div className="space-y-3">
@@ -63,7 +63,7 @@ export default async function ContactsPage() {
                 <div key={contact.id}>
                   <div className="flex items-center gap-2 mb-1">
                     <Link href={`/customers/${contact.customerId}`}>
-                      <span className="text-xs font-medium" style={{ color: "#4B8EFF" }}>
+                      <span className="text-xs font-medium" style={{ color: "var(--accent-text)" }}>
                         {contact.customer?.companyName}
                       </span>
                     </Link>

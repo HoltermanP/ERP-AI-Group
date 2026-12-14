@@ -33,10 +33,10 @@ export default async function InvoicesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold" style={{ color: "#F4F6FA" }}>Facturen</h1>
-          <p className="mt-1 text-sm" style={{ color: "#6B82A8" }}>
+          <h1 className="text-2xl font-bold" style={{ color: "var(--text)" }}>Facturen</h1>
+          <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
             {invoices.length} factuur/facturen · Openstaand:{" "}
-            <span style={{ color: "#4B8EFF", fontFamily: "'IBM Plex Mono', monospace" }}>
+            <span style={{ color: "var(--accent-text)", fontVariantNumeric: "tabular-nums" }}>
               {formatCurrency(totalOpen)}
             </span>
           </p>
@@ -84,7 +84,7 @@ export default async function InvoicesPage() {
                   href={`/invoices/${invoice.id}`}
                 >
                   <Td>
-                    <span className="font-mono text-xs font-semibold" style={{ color: "#4B8EFF" }}>
+                    <span className="font-mono text-xs font-semibold" style={{ color: "var(--accent-text)" }}>
                       {invoice.invoiceNumber}
                     </span>
                   </Td>
@@ -94,8 +94,8 @@ export default async function InvoicesPage() {
                   <Td>
                     <span className="font-mono font-semibold">{formatCurrency(invoice.total)}</span>
                   </Td>
-                  <Td style={{ color: "#6B82A8" }}>{formatDate(invoice.invoiceDate)}</Td>
-                  <Td style={{ color: invoice.status === "overdue" ? "#FF4D1C" : "#6B82A8" }}>
+                  <Td style={{ color: "var(--muted)" }}>{formatDate(invoice.invoiceDate)}</Td>
+                  <Td style={{ color: invoice.status === "overdue" ? "var(--cta)" : "var(--muted)" }}>
                     {invoice.dueDate ? formatDate(invoice.dueDate) : "-"}
                   </Td>
                 </Tr>

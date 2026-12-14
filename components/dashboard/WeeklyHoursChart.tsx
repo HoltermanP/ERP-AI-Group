@@ -16,30 +16,30 @@ export function WeeklyHoursChart({ data }: { data: WeekBucket[] }) {
           return (
             <div key={d.weekStart} className="flex-1 flex flex-col justify-end h-full group relative" title={`Week van ${d.label}: ${formatNumber(d.hours)} u`}>
               {d.hours > 0 && (
-                <span className="absolute -top-4 left-1/2 -translate-x-1/2 text-[10px] font-mono opacity-0 group-hover:opacity-100 whitespace-nowrap" style={{ color: "#F4F6FA" }}>
+                <span className="absolute -top-4 left-1/2 -translate-x-1/2 text-[10px] font-mono opacity-0 group-hover:opacity-100 whitespace-nowrap" style={{ color: "var(--text)" }}>
                   {formatNumber(d.hours)}
                 </span>
               )}
               <div
                 className="w-full rounded-t"
-                style={{ height: h, background: isCurrent ? "#4B8EFF" : "#2D6FE8", opacity: isCurrent ? 1 : 0.75 }}
+                style={{ height: h, background: isCurrent ? "var(--accent-text)" : "var(--accent)", opacity: isCurrent ? 1 : 0.75 }}
               />
             </div>
           )
         })}
       </div>
       <div className="relative">
-        <div className="absolute left-0 right-0 border-t" style={{ borderColor: "#1E2130", top: 0 }} />
+        <div className="absolute left-0 right-0 border-t" style={{ borderColor: "var(--border)", top: 0 }} />
       </div>
       <div className="flex gap-1.5 mt-1.5">
         {data.map((d, i) => (
-          <div key={d.weekStart} className="flex-1 text-center text-[10px] font-mono" style={{ color: i === data.length - 1 ? "#F4F6FA" : "#6B82A8" }}>
+          <div key={d.weekStart} className="flex-1 text-center text-[10px] font-mono" style={{ color: i === data.length - 1 ? "var(--text)" : "var(--muted)" }}>
             {i % 2 === data.length % 2 ? d.label : ""}
           </div>
         ))}
       </div>
-      <p className="text-xs mt-2" style={{ color: "#6B82A8" }}>
-        Gemiddeld <span className="font-mono" style={{ color: "#F4F6FA" }}>{formatNumber(avg)} u</span> per week over de laatste {data.length} weken
+      <p className="text-xs mt-2" style={{ color: "var(--muted)" }}>
+        Gemiddeld <span className="font-mono" style={{ color: "var(--text)" }}>{formatNumber(avg)} u</span> per week over de laatste {data.length} weken
       </p>
     </div>
   )

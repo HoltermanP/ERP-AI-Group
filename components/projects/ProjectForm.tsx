@@ -60,9 +60,9 @@ export function ProjectForm({ project, customers, preselectedCustomerId }: Proje
   }
 
   const inputStyle = {
-    background: "#111116",
-    border: "1px solid #1E2130",
-    color: "#F4F6FA",
+    background: "var(--surface)",
+    border: "1px solid var(--border)",
+    color: "var(--text)",
     borderRadius: "6px",
     padding: "8px 12px",
     fontSize: "14px",
@@ -70,7 +70,7 @@ export function ProjectForm({ project, customers, preselectedCustomerId }: Proje
     outline: "none",
   }
 
-  const labelStyle = { color: "#6B82A8", fontSize: "13px", fontWeight: 500 as const }
+  const labelStyle = { color: "var(--muted)", fontSize: "13px", fontWeight: 500 as const }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
@@ -126,8 +126,8 @@ export function ProjectForm({ project, customers, preselectedCustomerId }: Proje
         </div>
       </div>
 
-      <div style={{ borderTop: "1px solid #1E2130", paddingTop: "20px" }}>
-        <p className="text-sm font-semibold mb-4" style={{ color: "#F4F6FA" }}>Budget</p>
+      <div style={{ borderTop: "1px solid var(--border)", paddingTop: "20px" }}>
+        <p className="text-sm font-semibold mb-4" style={{ color: "var(--text)" }}>Budget</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div className="space-y-1.5">
             <label style={labelStyle}>Budget uren</label>
@@ -179,7 +179,7 @@ export function ProjectForm({ project, customers, preselectedCustomerId }: Proje
         />
       </div>
 
-      {error && <p style={{ color: "#FF6B6B", fontSize: "13px" }}>{error}</p>}
+      {error && <p style={{ color: "var(--danger)", fontSize: "13px" }}>{error}</p>}
 
       <div className="flex gap-3 pt-2">
         <Button type="submit" disabled={saving}>

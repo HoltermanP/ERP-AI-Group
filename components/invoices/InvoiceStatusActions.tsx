@@ -43,7 +43,7 @@ export function InvoiceStatusActions({ invoice }: InvoiceStatusActionsProps) {
         <>
           <Button
             size="sm"
-            style={{ background: "#0A2A1A", color: "#2DD68A", border: "none" }}
+            style={{ background: "var(--success-soft)", color: "var(--success)", border: "none" }}
             onClick={() => handleStatus("paid")}
             loading={loading === "paid"}
           >

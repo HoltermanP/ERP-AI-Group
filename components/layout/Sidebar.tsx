@@ -41,7 +41,7 @@ export function Sidebar({ isOpen = true, onClose }: SidebarProps) {
       {onClose && isOpen && (
         <div
           className="fixed inset-0 z-40 lg:hidden"
-          style={{ background: "rgba(0,0,0,0.5)" }}
+          style={{ background: "var(--overlay)" }}
           onClick={onClose}
         />
       )}
@@ -50,33 +50,24 @@ export function Sidebar({ isOpen = true, onClose }: SidebarProps) {
         className={`fixed left-0 top-0 h-full z-50 flex flex-col transition-transform duration-300
           ${onClose ? (isOpen ? "translate-x-0" : "-translate-x-full") : "translate-x-0"}
           lg:relative lg:translate-x-0`}
-        style={{ width: "240px", background: "#0D1428", borderRight: "1px solid #1E2130" }}
+        style={{ width: "240px", background: "var(--surface)", borderRight: "1px solid var(--border)" }}
       >
         {/* Logo */}
         <div className="px-6 pt-6 pb-4">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-xl font-bold">
-                <span style={{ color: "#4B8EFF" }}>AI</span>
-                <span style={{ color: "#F4F6FA" }}>-Group.nl</span>
-              </div>
-              <div
-                className="mt-0.5"
-                style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "9px", color: "#6B82A8", letterSpacing: "0.05em" }}
-              >
-                AI-FIRST · WE SHIP FAST
+              <div className="text-lg font-semibold tracking-tight">
+                <span style={{ color: "var(--accent-text)" }}>AI</span>
+                <span style={{ color: "var(--text)" }}>-Group.nl</span>
               </div>
             </div>
             {onClose && (
-              <button onClick={onClose} className="lg:hidden" style={{ color: "#6B82A8" }}>
+              <button onClick={onClose} className="lg:hidden" style={{ color: "var(--muted)" }}>
                 <X size={18} />
               </button>
             )}
           </div>
         </div>
-
-        {/* Divider */}
-        <div style={{ height: "1px", background: "#1E2130", margin: "0 16px" }} />
 
         {/* Nav */}
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
@@ -88,11 +79,10 @@ export function Sidebar({ isOpen = true, onClose }: SidebarProps) {
                 key={item.href}
                 href={item.href}
                 onClick={onClose}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors relative"
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors relative ${isActive ? "" : "hover:!bg-[var(--hover)]"}`}
                 style={{
-                  background: isActive ? "#1A2540" : "transparent",
-                  color: isActive ? "#F4F6FA" : "#6B82A8",
-                  borderLeft: isActive ? "3px solid #2D6FE8" : "3px solid transparent",
+                  background: isActive ? "var(--accent-soft)" : undefined,
+                  color: isActive ? "var(--accent-text)" : "var(--muted)",
                 }}
               >
                 <Icon size={16} />
@@ -105,12 +95,10 @@ export function Sidebar({ isOpen = true, onClose }: SidebarProps) {
         {/* Footer */}
         <div
           className="px-6 py-4"
-          style={{ borderTop: "1px solid #1E2130" }}
+          style={{ borderTop: "1px solid var(--border)" }}
         >
-          <p
-            style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "9px", color: "#6B82A8" }}
-          >
-            AI-FIRST · WE SHIP FAST · ai-group.nl
+          <p className="text-xs" style={{ color: "var(--muted)" }}>
+            AI-first · We ship fast
           </p>
         </div>
       </aside>

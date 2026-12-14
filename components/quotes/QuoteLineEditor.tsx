@@ -64,9 +64,9 @@ export function QuoteLineEditor({ initialLines, onChange }: QuoteLineEditorProps
   }
 
   const inputStyle = {
-    background: "#16161C",
-    border: "1px solid #1E2130",
-    color: "#F4F6FA",
+    background: "var(--surface-2)",
+    border: "1px solid var(--border)",
+    color: "var(--text)",
     padding: "6px 8px",
     borderRadius: "6px",
     fontSize: "13px",
@@ -84,8 +84,8 @@ export function QuoteLineEditor({ initialLines, onChange }: QuoteLineEditorProps
               {["Omschrijving", "Aantal", "Eenheid", "Stukprijs", "BTW%", "Totaal", ""].map((h) => (
                 <th
                   key={h}
-                  className="text-left pb-2 text-xs font-semibold uppercase"
-                  style={{ color: "#6B82A8", letterSpacing: "0.05em", paddingRight: "8px" }}
+                  className="text-left pb-2 text-xs font-semibold"
+                  style={{ color: "var(--muted)", paddingRight: "8px" }}
                 >
                   {h}
                 </th>
@@ -120,7 +120,7 @@ export function QuoteLineEditor({ initialLines, onChange }: QuoteLineEditorProps
                     onChange={(e) => updateLine(i, "unit", e.target.value)}
                   >
                     {unitOptions.map((u) => (
-                      <option key={u} value={u} style={{ background: "#16161C" }}>{u}</option>
+                      <option key={u} value={u} style={{ background: "var(--surface-2)" }}>{u}</option>
                     ))}
                   </select>
                 </td>
@@ -149,7 +149,7 @@ export function QuoteLineEditor({ initialLines, onChange }: QuoteLineEditorProps
                 <td style={{ paddingRight: "8px", width: "14%", textAlign: "right" }}>
                   <span
                     className="text-sm font-mono font-semibold"
-                    style={{ color: "#4B8EFF" }}
+                    style={{ color: "var(--accent-text)" }}
                   >
                     {formatCurrency(calcLineTotal(line))}
                   </span>
@@ -159,9 +159,9 @@ export function QuoteLineEditor({ initialLines, onChange }: QuoteLineEditorProps
                     type="button"
                     onClick={() => removeLine(i)}
                     className="p-1 rounded transition-colors"
-                    style={{ color: "#6B82A8" }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = "#FF6B6B")}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = "#6B82A8")}
+                    style={{ color: "var(--muted)" }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "var(--danger)")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
                   >
                     <Trash2 size={14} />
                   </button>
@@ -175,7 +175,7 @@ export function QuoteLineEditor({ initialLines, onChange }: QuoteLineEditorProps
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
         {lines.map((line, i) => (
-          <div key={i} className="p-3 rounded-lg space-y-2" style={{ background: "#16161C", border: "1px solid #1E2130" }}>
+          <div key={i} className="p-3 rounded-lg space-y-2" style={{ background: "var(--surface-2)", border: "1px solid var(--border)" }}>
             <input
               style={inputStyle}
               placeholder="Omschrijving"
@@ -196,7 +196,7 @@ export function QuoteLineEditor({ initialLines, onChange }: QuoteLineEditorProps
                 onChange={(e) => updateLine(i, "unit", e.target.value)}
               >
                 {unitOptions.map((u) => (
-                  <option key={u} value={u} style={{ background: "#16161C" }}>{u}</option>
+                  <option key={u} value={u} style={{ background: "var(--surface-2)" }}>{u}</option>
                 ))}
               </select>
               <input
@@ -208,10 +208,10 @@ export function QuoteLineEditor({ initialLines, onChange }: QuoteLineEditorProps
               />
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm font-mono font-semibold" style={{ color: "#4B8EFF" }}>
+              <span className="text-sm font-mono font-semibold" style={{ color: "var(--accent-text)" }}>
                 {formatCurrency(calcLineTotal(line))}
               </span>
-              <button type="button" onClick={() => removeLine(i)} style={{ color: "#FF6B6B" }}>
+              <button type="button" onClick={() => removeLine(i)} style={{ color: "var(--danger)" }}>
                 <Trash2 size={14} />
               </button>
             </div>
@@ -230,23 +230,23 @@ export function QuoteLineEditor({ initialLines, onChange }: QuoteLineEditorProps
       <div className="mt-6 flex justify-end">
         <div className="w-64 space-y-2">
           <div className="flex justify-between text-sm">
-            <span style={{ color: "#6B82A8" }}>Subtotaal</span>
-            <span className="font-mono" style={{ color: "#F4F6FA" }}>
+            <span style={{ color: "var(--muted)" }}>Subtotaal</span>
+            <span className="font-mono" style={{ color: "var(--text)" }}>
               {formatCurrency(totals.subtotal)}
             </span>
           </div>
           <div className="flex justify-between text-sm">
-            <span style={{ color: "#6B82A8" }}>BTW</span>
-            <span className="font-mono" style={{ color: "#F4F6FA" }}>
+            <span style={{ color: "var(--muted)" }}>BTW</span>
+            <span className="font-mono" style={{ color: "var(--text)" }}>
               {formatCurrency(totals.btwAmount)}
             </span>
           </div>
           <div
             className="flex justify-between text-base font-bold pt-2"
-            style={{ borderTop: "1px solid #1E2130" }}
+            style={{ borderTop: "1px solid var(--border)" }}
           >
-            <span style={{ color: "#F4F6FA" }}>Totaal</span>
-            <span className="font-mono" style={{ color: "#4B8EFF" }}>
+            <span style={{ color: "var(--text)" }}>Totaal</span>
+            <span className="font-mono" style={{ color: "var(--accent-text)" }}>
               {formatCurrency(totals.total)}
             </span>
           </div>

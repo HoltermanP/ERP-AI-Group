@@ -9,10 +9,11 @@ interface CardProps {
 export function Card({ children, className = "", style }: CardProps) {
   return (
     <div
-      className={`rounded-xl ${className}`}
+      className={`rounded-2xl overflow-hidden ${className}`}
       style={{
-        background: "#111116",
-        border: "1px solid #1E2130",
+        background: "var(--surface)",
+        border: "1px solid var(--border)",
+        boxShadow: "var(--shadow-card)",
         ...style,
       }}
     >
@@ -25,7 +26,7 @@ export function CardHeader({ children, className = "" }: CardProps) {
   return (
     <div
       className={`px-6 py-4 ${className}`}
-      style={{ borderBottom: "1px solid #1E2130" }}
+      style={{ borderBottom: "1px solid var(--border)" }}
     >
       {children}
     </div>

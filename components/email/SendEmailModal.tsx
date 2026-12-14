@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button"
 import { Modal } from "@/components/ui/Modal"
 import { Input, Textarea } from "@/components/ui/Input"
 import { sendQuoteEmail, sendInvoiceEmail } from "@/lib/actions/email"
+import { INVOICE_EMAIL_CC } from "@/lib/email/templates"
 import { Mail, Paperclip, CheckCircle } from "lucide-react"
 
 interface SendEmailModalProps {
@@ -74,9 +75,9 @@ export function SendEmailModal({
       >
         {sent ? (
           <div className="space-y-4 py-4 text-center">
-            <CheckCircle size={40} className="mx-auto" style={{ color: "#2DD68A" }} />
-            <p className="text-sm" style={{ color: "#F4F6FA" }}>
-              De {docLabel} is verzonden naar <span style={{ color: "#4B8EFF" }}>{to}</span>.
+            <CheckCircle size={40} className="mx-auto" style={{ color: "var(--success)" }} />
+            <p className="text-sm" style={{ color: "var(--text)" }}>
+              De {docLabel} is verzonden naar <span style={{ color: "var(--accent-text)" }}>{to}</span>.
             </p>
             <Button variant="secondary" size="sm" onClick={handleClose}>
               Sluiten
@@ -86,8 +87,8 @@ export function SendEmailModal({
           <div className="space-y-4 text-sm">
             {!smtpConfigured && (
               <div
-                className="px-4 py-3 rounded-md text-sm"
-                style={{ background: "#2A2010", color: "#FFB347", border: "1px solid #FFB34720" }}
+                className="px-4 py-3 rounded-lg text-sm"
+                style={{ background: "var(--warning-soft)", color: "var(--warning)", border: "1px solid color-mix(in srgb, var(--warning) 20%, transparent)" }}
               >
                 SMTP is nog niet geconfigureerd. Vul SMTP_HOST, SMTP_USER en SMTP_PASS in bij de
                 environment-variabelen (.env.local) om te kunnen verzenden via de mailserver van
@@ -103,6 +104,11 @@ export function SendEmailModal({
               placeholder="klant@bedrijf.nl"
               hint="Meerdere adressen scheiden met een komma."
             />
+            {kind === "invoice" && (
+              <p className="text-xs" style={{ color: "var(--muted)" }}>
+                CC: {INVOICE_EMAIL_CC} (wordt altijd meegestuurd)
+              </p>
+            )}
             <Input
               label="Onderwerp"
               value={subject}
@@ -118,8 +124,8 @@ export function SendEmailModal({
             />
 
             <div
-              className="flex items-center gap-2 px-3 py-2 rounded-md"
-              style={{ background: "#16161C", border: "1px solid #1E2130", color: "#6B82A8" }}
+              className="flex items-center gap-2 px-3 py-2 rounded-lg"
+              style={{ background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--muted)" }}
             >
               <Paperclip size={14} />
               <span className="font-mono text-xs">{attachmentName}</span>
@@ -127,7 +133,7 @@ export function SendEmailModal({
             </div>
 
             {error && (
-              <p className="text-sm" style={{ color: "#FF6B6B" }}>
+              <p className="text-sm" style={{ color: "var(--danger)" }}>
                 {error}
               </p>
             )}

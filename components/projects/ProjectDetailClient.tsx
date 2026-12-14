@@ -81,9 +81,9 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
   const budgetRevenue = parseFloat(project.budgetRevenue || "0")
 
   const inputStyle = {
-    background: "#0A0A0B",
-    border: "1px solid #1E2130",
-    color: "#F4F6FA",
+    background: "var(--bg)",
+    border: "1px solid var(--border)",
+    color: "var(--text)",
     borderRadius: "6px",
     padding: "6px 10px",
     fontSize: "13px",
@@ -253,15 +253,15 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
   return (
     <div>
       {/* Tabs */}
-      <div className="flex gap-1 mb-6 border-b" style={{ borderColor: "#1E2130" }}>
+      <div className="flex gap-1 mb-6 border-b" style={{ borderColor: "var(--border)" }}>
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setTab(t.key)}
             className="px-4 py-2.5 text-sm font-medium transition-colors"
             style={{
-              color: tab === t.key ? "#F4F6FA" : "#6B82A8",
-              borderBottom: tab === t.key ? "2px solid #2D6FE8" : "2px solid transparent",
+              color: tab === t.key ? "var(--text)" : "var(--muted)",
+              borderBottom: tab === t.key ? "2px solid var(--accent)" : "2px solid transparent",
               marginBottom: "-1px",
             }}
           >
@@ -280,19 +280,19 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
           ].map((item) => (
             <Card key={item.label}>
               <CardBody>
-                <p className="text-xs font-medium mb-2" style={{ color: "#6B82A8" }}>{item.label.toUpperCase()}</p>
-                <p className="text-2xl font-bold" style={{ color: "#F4F6FA" }}>{item.actual}</p>
-                <p className="text-xs mt-1" style={{ color: "#6B82A8" }}>Begroot: {item.budget}</p>
-                <div className="mt-3 h-1.5 rounded-full overflow-hidden" style={{ background: "#1E2130" }}>
+                <p className="text-xs font-medium mb-2" style={{ color: "var(--muted)" }}>{item.label.toUpperCase()}</p>
+                <p className="text-2xl font-bold" style={{ color: "var(--text)" }}>{item.actual}</p>
+                <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>Begroot: {item.budget}</p>
+                <div className="mt-3 h-1.5 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
                   <div
                     className="h-full rounded-full transition-all"
                     style={{
                       width: `${Math.min(item.pct, 100)}%`,
-                      background: item.pct > 100 ? "#FF6B6B" : item.pct > 80 ? "#F5A623" : "#2DD68A",
+                      background: item.pct > 100 ? "var(--danger)" : item.pct > 80 ? "var(--warning)" : "var(--success)",
                     }}
                   />
                 </div>
-                <p className="text-xs mt-1" style={{ color: "#6B82A8" }}>{Math.round(item.pct)}% van budget</p>
+                <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>{Math.round(item.pct)}% van budget</p>
               </CardBody>
             </Card>
           ))}
@@ -300,8 +300,8 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
           {project.description && (
             <Card className="md:col-span-3">
               <CardBody>
-                <p className="text-xs font-medium mb-1" style={{ color: "#6B82A8" }}>OMSCHRIJVING</p>
-                <p className="text-sm" style={{ color: "#F4F6FA" }}>{project.description}</p>
+                <p className="text-xs font-medium mb-1" style={{ color: "var(--muted)" }}>OMSCHRIJVING</p>
+                <p className="text-sm" style={{ color: "var(--text)" }}>{project.description}</p>
               </CardBody>
             </Card>
           )}
@@ -309,8 +309,8 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
           {project.notes && (
             <Card className="md:col-span-3">
               <CardBody>
-                <p className="text-xs font-medium mb-1" style={{ color: "#6B82A8" }}>NOTITIES</p>
-                <p className="text-sm" style={{ color: "#F4F6FA" }}>{project.notes}</p>
+                <p className="text-xs font-medium mb-1" style={{ color: "var(--muted)" }}>NOTITIES</p>
+                <p className="text-sm" style={{ color: "var(--text)" }}>{project.notes}</p>
               </CardBody>
             </Card>
           )}
@@ -323,8 +323,8 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between gap-4 flex-wrap">
-                <p className="text-sm font-semibold" style={{ color: "#F4F6FA" }}>Uren registreren</p>
-                <div className="flex rounded-md overflow-hidden" style={{ border: "1px solid #1E2130" }}>
+                <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>Uren registreren</p>
+                <div className="flex rounded-lg overflow-hidden" style={{ border: "1px solid var(--border)" }}>
                   {([["single", "Losse regel"], ["schedule", "Weekschema"]] as const).map(([key, lbl]) => (
                     <button
                       key={key}
@@ -332,8 +332,8 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
                       onClick={() => setHourMode(key)}
                       className="px-3 py-1 text-xs font-medium"
                       style={{
-                        background: hourMode === key ? "#2D6FE8" : "#16161C",
-                        color: hourMode === key ? "#fff" : "#6B82A8",
+                        background: hourMode === key ? "var(--accent)" : "var(--surface-2)",
+                        color: hourMode === key ? "#fff" : "var(--muted)",
                       }}
                     >
                       {lbl}
@@ -352,11 +352,11 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
               ) : (
               <form onSubmit={handleAddHour} className="grid grid-cols-2 md:grid-cols-5 gap-3 items-end">
                 <div className="space-y-1">
-                  <label className="text-xs" style={{ color: "#6B82A8" }}>Datum</label>
+                  <label className="text-xs" style={{ color: "var(--muted)" }}>Datum</label>
                   <input name="date" type="date" required defaultValue={today} style={inputStyle} className="w-full" />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs" style={{ color: "#6B82A8" }}>Medewerker</label>
+                  <label className="text-xs" style={{ color: "var(--muted)" }}>Medewerker</label>
                   <select name="employeeId" style={inputStyle} className="w-full">
                     <option value="">— Selecteer —</option>
                     {projectEmployees.map((pe) => pe.employee && (
@@ -365,11 +365,11 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs" style={{ color: "#6B82A8" }}>Uren</label>
+                  <label className="text-xs" style={{ color: "var(--muted)" }}>Uren</label>
                   <input name="hours" type="number" step="0.25" min="0.25" required placeholder="0.00" style={inputStyle} className="w-full" />
                 </div>
                 <div className="space-y-1 md:col-span-1">
-                  <label className="text-xs" style={{ color: "#6B82A8" }}>Omschrijving</label>
+                  <label className="text-xs" style={{ color: "var(--muted)" }}>Omschrijving</label>
                   <input name="description" placeholder="Wat is er gedaan?" style={inputStyle} className="w-full" />
                 </div>
                 <Button type="submit" size="sm" disabled={saving}>
@@ -381,20 +381,20 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
           </Card>
 
           <Card>
-            <div className="divide-y" style={{ borderColor: "#1E2130" }}>
+            <div className="divide-y" style={{ borderColor: "var(--border)" }}>
               {hours.length === 0 ? (
-                <p className="px-6 py-8 text-sm text-center" style={{ color: "#6B82A8" }}>Nog geen uren geregistreerd</p>
+                <p className="px-6 py-8 text-sm text-center" style={{ color: "var(--muted)" }}>Nog geen uren geregistreerd</p>
               ) : (
                 hours.map((h) => (
-                  <div key={h.id} className="px-6 py-3" style={{ borderColor: "#1E2130" }}>
+                  <div key={h.id} className="px-6 py-3" style={{ borderColor: "var(--border)" }}>
                     {editingHourId === h.id ? (
                       <form onSubmit={(e) => handleUpdateHour(h.id, e)} className="grid grid-cols-2 md:grid-cols-5 gap-2 items-end">
                         <div className="space-y-1">
-                          <label className="text-xs" style={{ color: "#6B82A8" }}>Datum</label>
+                          <label className="text-xs" style={{ color: "var(--muted)" }}>Datum</label>
                           <input name="date" type="date" required defaultValue={h.date} style={inputStyle} className="w-full" />
                         </div>
                         <div className="space-y-1">
-                          <label className="text-xs" style={{ color: "#6B82A8" }}>Medewerker</label>
+                          <label className="text-xs" style={{ color: "var(--muted)" }}>Medewerker</label>
                           <select name="employeeId" defaultValue={h.employee?.id ?? ""} style={inputStyle} className="w-full">
                             <option value="">— Selecteer —</option>
                             {projectEmployees.map((pe) => pe.employee && (
@@ -403,29 +403,29 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
                           </select>
                         </div>
                         <div className="space-y-1">
-                          <label className="text-xs" style={{ color: "#6B82A8" }}>Uren</label>
+                          <label className="text-xs" style={{ color: "var(--muted)" }}>Uren</label>
                           <input name="hours" type="number" step="0.25" min="0.25" required defaultValue={h.hours} style={inputStyle} className="w-full" />
                         </div>
                         <div className="space-y-1">
-                          <label className="text-xs" style={{ color: "#6B82A8" }}>Omschrijving</label>
+                          <label className="text-xs" style={{ color: "var(--muted)" }}>Omschrijving</label>
                           <input name="description" defaultValue={h.description ?? ""} placeholder="Wat is er gedaan?" style={inputStyle} className="w-full" />
                         </div>
                         <div className="flex gap-2">
-                          <button type="submit" disabled={saving} className="hover:text-green-400" style={{ color: "#2DD68A" }}><Check size={14} /></button>
-                          <button type="button" onClick={() => setEditingHourId(null)} style={{ color: "#6B82A8" }} className="hover:text-white"><X size={14} /></button>
+                          <button type="submit" disabled={saving} className="hover:text-green-400" style={{ color: "var(--success)" }}><Check size={14} /></button>
+                          <button type="button" onClick={() => setEditingHourId(null)} style={{ color: "var(--muted)" }} className="hover:text-[var(--text)]"><X size={14} /></button>
                         </div>
                       </form>
                     ) : (
                       <div className="flex items-center justify-between gap-4">
                         <div className="flex items-center gap-4 min-w-0">
-                          <span className="text-xs font-mono shrink-0" style={{ color: "#6B82A8" }}>{formatDate(h.date)}</span>
-                          <span className="text-sm font-semibold shrink-0" style={{ color: "#F4F6FA" }}>{formatNumber(h.hours)} u</span>
-                          {h.employee && <span className="text-xs shrink-0" style={{ color: "#4B8EFF" }}>{h.employee.name}</span>}
-                          {h.description && <span className="text-xs truncate" style={{ color: "#6B82A8" }}>{h.description}</span>}
+                          <span className="text-xs font-mono shrink-0" style={{ color: "var(--muted)" }}>{formatDate(h.date)}</span>
+                          <span className="text-sm font-semibold shrink-0" style={{ color: "var(--text)" }}>{formatNumber(h.hours)} u</span>
+                          {h.employee && <span className="text-xs shrink-0" style={{ color: "var(--accent-text)" }}>{h.employee.name}</span>}
+                          {h.description && <span className="text-xs truncate" style={{ color: "var(--muted)" }}>{h.description}</span>}
                         </div>
                         <div className="flex items-center gap-3 shrink-0">
-                          <button onClick={() => setEditingHourId(h.id)} style={{ color: "#6B82A8" }} className="hover:text-blue-400"><Pencil size={14} /></button>
-                          <button onClick={() => handleDeleteHour(h.id)} style={{ color: "#6B82A8" }} className="hover:text-red-400"><Trash2 size={14} /></button>
+                          <button onClick={() => setEditingHourId(h.id)} style={{ color: "var(--muted)" }} className="hover:text-blue-400"><Pencil size={14} /></button>
+                          <button onClick={() => handleDeleteHour(h.id)} style={{ color: "var(--muted)" }} className="hover:text-red-400"><Trash2 size={14} /></button>
                         </div>
                       </div>
                     )}
@@ -434,9 +434,9 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
               )}
             </div>
             {hours.length > 0 && (
-              <div className="px-6 py-3 flex justify-between" style={{ borderTop: "1px solid #1E2130" }}>
-                <span className="text-sm" style={{ color: "#6B82A8" }}>Totaal</span>
-                <span className="text-sm font-semibold" style={{ color: "#F4F6FA" }}>{formatNumber(totalHours)} uur ({budgetHours > 0 ? `${Math.round((totalHours / budgetHours) * 100)}% van ${formatNumber(budgetHours)} u budget` : "geen budget"})</span>
+              <div className="px-6 py-3 flex justify-between" style={{ borderTop: "1px solid var(--border)" }}>
+                <span className="text-sm" style={{ color: "var(--muted)" }}>Totaal</span>
+                <span className="text-sm font-semibold" style={{ color: "var(--text)" }}>{formatNumber(totalHours)} uur ({budgetHours > 0 ? `${Math.round((totalHours / budgetHours) * 100)}% van ${formatNumber(budgetHours)} u budget` : "geen budget"})</span>
               </div>
             )}
           </Card>
@@ -447,15 +447,15 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
       {tab === "kosten" && (
         <div className="space-y-4">
           <Card>
-            <CardHeader><p className="text-sm font-semibold" style={{ color: "#F4F6FA" }}>Kosten registreren</p></CardHeader>
+            <CardHeader><p className="text-sm font-semibold" style={{ color: "var(--text)" }}>Kosten registreren</p></CardHeader>
             <CardBody>
               <form onSubmit={handleAddCost} className="grid grid-cols-2 md:grid-cols-5 gap-3 items-end">
                 <div className="space-y-1">
-                  <label className="text-xs" style={{ color: "#6B82A8" }}>Datum</label>
+                  <label className="text-xs" style={{ color: "var(--muted)" }}>Datum</label>
                   <input name="date" type="date" required defaultValue={today} style={inputStyle} className="w-full" />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs" style={{ color: "#6B82A8" }}>Categorie</label>
+                  <label className="text-xs" style={{ color: "var(--muted)" }}>Categorie</label>
                   <select name="category" style={inputStyle} className="w-full">
                     <option value="">— Categorie —</option>
                     <option value="materiaal">Materiaal</option>
@@ -466,11 +466,11 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs" style={{ color: "#6B82A8" }}>Bedrag (€)</label>
+                  <label className="text-xs" style={{ color: "var(--muted)" }}>Bedrag (€)</label>
                   <input name="amount" type="number" step="0.01" min="0" required placeholder="0.00" style={inputStyle} className="w-full" />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs" style={{ color: "#6B82A8" }}>Omschrijving</label>
+                  <label className="text-xs" style={{ color: "var(--muted)" }}>Omschrijving</label>
                   <input name="description" required placeholder="Omschrijving" style={inputStyle} className="w-full" />
                 </div>
                 <Button type="submit" size="sm" disabled={saving}>
@@ -481,20 +481,20 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
           </Card>
 
           <Card>
-            <div className="divide-y" style={{ borderColor: "#1E2130" }}>
+            <div className="divide-y" style={{ borderColor: "var(--border)" }}>
               {costs.length === 0 ? (
-                <p className="px-6 py-8 text-sm text-center" style={{ color: "#6B82A8" }}>Nog geen kosten geregistreerd</p>
+                <p className="px-6 py-8 text-sm text-center" style={{ color: "var(--muted)" }}>Nog geen kosten geregistreerd</p>
               ) : (
                 costs.map((c) => (
-                  <div key={c.id} className="px-6 py-3" style={{ borderColor: "#1E2130" }}>
+                  <div key={c.id} className="px-6 py-3" style={{ borderColor: "var(--border)" }}>
                     {editingCostId === c.id ? (
                       <form onSubmit={(e) => handleUpdateCost(c.id, e)} className="grid grid-cols-2 md:grid-cols-5 gap-2 items-end">
                         <div className="space-y-1">
-                          <label className="text-xs" style={{ color: "#6B82A8" }}>Datum</label>
+                          <label className="text-xs" style={{ color: "var(--muted)" }}>Datum</label>
                           <input name="date" type="date" required defaultValue={c.date} style={inputStyle} className="w-full" />
                         </div>
                         <div className="space-y-1">
-                          <label className="text-xs" style={{ color: "#6B82A8" }}>Categorie</label>
+                          <label className="text-xs" style={{ color: "var(--muted)" }}>Categorie</label>
                           <select name="category" defaultValue={c.category ?? ""} style={inputStyle} className="w-full">
                             <option value="">— Categorie —</option>
                             <option value="materiaal">Materiaal</option>
@@ -505,29 +505,29 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
                           </select>
                         </div>
                         <div className="space-y-1">
-                          <label className="text-xs" style={{ color: "#6B82A8" }}>Bedrag (€)</label>
+                          <label className="text-xs" style={{ color: "var(--muted)" }}>Bedrag (€)</label>
                           <input name="amount" type="number" step="0.01" min="0" required defaultValue={c.amount} style={inputStyle} className="w-full" />
                         </div>
                         <div className="space-y-1">
-                          <label className="text-xs" style={{ color: "#6B82A8" }}>Omschrijving</label>
+                          <label className="text-xs" style={{ color: "var(--muted)" }}>Omschrijving</label>
                           <input name="description" required defaultValue={c.description} style={inputStyle} className="w-full" />
                         </div>
                         <div className="flex gap-2">
-                          <button type="submit" disabled={saving} className="hover:text-green-400" style={{ color: "#2DD68A" }}><Check size={14} /></button>
-                          <button type="button" onClick={() => setEditingCostId(null)} style={{ color: "#6B82A8" }} className="hover:text-white"><X size={14} /></button>
+                          <button type="submit" disabled={saving} className="hover:text-green-400" style={{ color: "var(--success)" }}><Check size={14} /></button>
+                          <button type="button" onClick={() => setEditingCostId(null)} style={{ color: "var(--muted)" }} className="hover:text-[var(--text)]"><X size={14} /></button>
                         </div>
                       </form>
                     ) : (
                       <div className="flex items-center justify-between gap-4">
                         <div className="flex items-center gap-4 min-w-0">
-                          <span className="text-xs font-mono shrink-0" style={{ color: "#6B82A8" }}>{formatDate(c.date)}</span>
-                          <span className="text-sm font-semibold shrink-0" style={{ color: "#F4F6FA" }}>{formatCurrency(c.amount)}</span>
-                          {c.category && <span className="text-xs px-2 py-0.5 rounded-full shrink-0" style={{ background: "#1E2130", color: "#6B82A8" }}>{c.category}</span>}
-                          <span className="text-xs truncate" style={{ color: "#6B82A8" }}>{c.description}</span>
+                          <span className="text-xs font-mono shrink-0" style={{ color: "var(--muted)" }}>{formatDate(c.date)}</span>
+                          <span className="text-sm font-semibold shrink-0" style={{ color: "var(--text)" }}>{formatCurrency(c.amount)}</span>
+                          {c.category && <span className="text-xs px-2 py-0.5 rounded-full shrink-0" style={{ background: "var(--border)", color: "var(--muted)" }}>{c.category}</span>}
+                          <span className="text-xs truncate" style={{ color: "var(--muted)" }}>{c.description}</span>
                         </div>
                         <div className="flex items-center gap-3 shrink-0">
-                          <button onClick={() => setEditingCostId(c.id)} style={{ color: "#6B82A8" }} className="hover:text-blue-400"><Pencil size={14} /></button>
-                          <button onClick={() => handleDeleteCost(c.id)} style={{ color: "#6B82A8" }} className="hover:text-red-400"><Trash2 size={14} /></button>
+                          <button onClick={() => setEditingCostId(c.id)} style={{ color: "var(--muted)" }} className="hover:text-blue-400"><Pencil size={14} /></button>
+                          <button onClick={() => handleDeleteCost(c.id)} style={{ color: "var(--muted)" }} className="hover:text-red-400"><Trash2 size={14} /></button>
                         </div>
                       </div>
                     )}
@@ -536,9 +536,9 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
               )}
             </div>
             {costs.length > 0 && (
-              <div className="px-6 py-3 flex justify-between" style={{ borderTop: "1px solid #1E2130" }}>
-                <span className="text-sm" style={{ color: "#6B82A8" }}>Totaal</span>
-                <span className="text-sm font-semibold" style={{ color: "#F4F6FA" }}>{formatCurrency(totalCosts)} {budgetCosts > 0 ? `(${Math.round((totalCosts / budgetCosts) * 100)}% van ${formatCurrency(budgetCosts)} budget)` : ""}</span>
+              <div className="px-6 py-3 flex justify-between" style={{ borderTop: "1px solid var(--border)" }}>
+                <span className="text-sm" style={{ color: "var(--muted)" }}>Totaal</span>
+                <span className="text-sm font-semibold" style={{ color: "var(--text)" }}>{formatCurrency(totalCosts)} {budgetCosts > 0 ? `(${Math.round((totalCosts / budgetCosts) * 100)}% van ${formatCurrency(budgetCosts)} budget)` : ""}</span>
               </div>
             )}
           </Card>
@@ -549,19 +549,19 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
       {tab === "omzet" && (
         <div className="space-y-4">
           <Card>
-            <CardHeader><p className="text-sm font-semibold" style={{ color: "#F4F6FA" }}>Omzet boeken</p></CardHeader>
+            <CardHeader><p className="text-sm font-semibold" style={{ color: "var(--text)" }}>Omzet boeken</p></CardHeader>
             <CardBody>
               <form onSubmit={handleAddRevenue} className="grid grid-cols-2 md:grid-cols-4 gap-3 items-end">
                 <div className="space-y-1">
-                  <label className="text-xs" style={{ color: "#6B82A8" }}>Datum</label>
+                  <label className="text-xs" style={{ color: "var(--muted)" }}>Datum</label>
                   <input name="date" type="date" required defaultValue={today} style={inputStyle} className="w-full" />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs" style={{ color: "#6B82A8" }}>Bedrag (€)</label>
+                  <label className="text-xs" style={{ color: "var(--muted)" }}>Bedrag (€)</label>
                   <input name="amount" type="number" step="0.01" min="0" required placeholder="0.00" style={inputStyle} className="w-full" />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs" style={{ color: "#6B82A8" }}>Omschrijving</label>
+                  <label className="text-xs" style={{ color: "var(--muted)" }}>Omschrijving</label>
                   <input name="description" required placeholder="Omschrijving" style={inputStyle} className="w-full" />
                 </div>
                 <Button type="submit" size="sm" disabled={saving}>
@@ -572,18 +572,18 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
           </Card>
 
           <Card>
-            <div className="divide-y" style={{ borderColor: "#1E2130" }}>
+            <div className="divide-y" style={{ borderColor: "var(--border)" }}>
               {revenue.length === 0 ? (
-                <p className="px-6 py-8 text-sm text-center" style={{ color: "#6B82A8" }}>Nog geen omzet geboekt</p>
+                <p className="px-6 py-8 text-sm text-center" style={{ color: "var(--muted)" }}>Nog geen omzet geboekt</p>
               ) : (
                 revenue.map((r) => (
                   <div key={r.id} className="px-6 py-3 flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4 min-w-0">
-                      <span className="text-xs font-mono shrink-0" style={{ color: "#6B82A8" }}>{formatDate(r.date)}</span>
-                      <span className="text-sm font-semibold shrink-0" style={{ color: "#F4F6FA" }}>{formatCurrency(r.amount)}</span>
-                      <span className="text-xs truncate" style={{ color: "#6B82A8" }}>{r.description}</span>
+                      <span className="text-xs font-mono shrink-0" style={{ color: "var(--muted)" }}>{formatDate(r.date)}</span>
+                      <span className="text-sm font-semibold shrink-0" style={{ color: "var(--text)" }}>{formatCurrency(r.amount)}</span>
+                      <span className="text-xs truncate" style={{ color: "var(--muted)" }}>{r.description}</span>
                     </div>
-                    <button onClick={() => handleDeleteRevenue(r.id)} style={{ color: "#6B82A8" }} className="hover:text-red-400 shrink-0">
+                    <button onClick={() => handleDeleteRevenue(r.id)} style={{ color: "var(--muted)" }} className="hover:text-red-400 shrink-0">
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -591,14 +591,14 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
               )}
             </div>
             {revenue.length > 0 && (
-              <div className="px-6 py-3 space-y-1" style={{ borderTop: "1px solid #1E2130" }}>
+              <div className="px-6 py-3 space-y-1" style={{ borderTop: "1px solid var(--border)" }}>
                 <div className="flex justify-between">
-                  <span className="text-sm" style={{ color: "#6B82A8" }}>Totaal omzet</span>
-                  <span className="text-sm font-semibold" style={{ color: "#2DD68A" }}>{formatCurrency(totalRevenue)}</span>
+                  <span className="text-sm" style={{ color: "var(--muted)" }}>Totaal omzet</span>
+                  <span className="text-sm font-semibold" style={{ color: "var(--success)" }}>{formatCurrency(totalRevenue)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-sm" style={{ color: "#6B82A8" }}>Begrote omzet</span>
-                  <span className="text-sm" style={{ color: "#6B82A8" }}>{formatCurrency(budgetRevenue)}</span>
+                  <span className="text-sm" style={{ color: "var(--muted)" }}>Begrote omzet</span>
+                  <span className="text-sm" style={{ color: "var(--muted)" }}>{formatCurrency(budgetRevenue)}</span>
                 </div>
               </div>
             )}
@@ -611,11 +611,11 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
         <div className="space-y-4">
           {availableEmployees.length > 0 && (
             <Card>
-              <CardHeader><p className="text-sm font-semibold" style={{ color: "#F4F6FA" }}>Medewerker toevoegen</p></CardHeader>
+              <CardHeader><p className="text-sm font-semibold" style={{ color: "var(--text)" }}>Medewerker toevoegen</p></CardHeader>
               <CardBody>
                 <form onSubmit={handleAddEmployee} className="grid grid-cols-2 md:grid-cols-4 gap-3 items-end">
                   <div className="space-y-1">
-                    <label className="text-xs" style={{ color: "#6B82A8" }}>Medewerker</label>
+                    <label className="text-xs" style={{ color: "var(--muted)" }}>Medewerker</label>
                     <select name="employeeId" required style={inputStyle} className="w-full">
                       <option value="">— Selecteer —</option>
                       {availableEmployees.map((e) => (
@@ -624,11 +624,11 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
                     </select>
                   </div>
                   <div className="space-y-1">
-                    <label className="text-xs" style={{ color: "#6B82A8" }}>Rol op project</label>
+                    <label className="text-xs" style={{ color: "var(--muted)" }}>Rol op project</label>
                     <input name="role" placeholder="Bijv. Lead developer" style={inputStyle} className="w-full" />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-xs" style={{ color: "#6B82A8" }}>Budget uren</label>
+                    <label className="text-xs" style={{ color: "var(--muted)" }}>Budget uren</label>
                     <input name="budgetHours" type="number" step="0.5" min="0" defaultValue="0" placeholder="0" style={inputStyle} className="w-full" />
                   </div>
                   <Button type="submit" size="sm" disabled={saving}>
@@ -640,15 +640,15 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
           )}
 
           <Card>
-            <div className="divide-y" style={{ borderColor: "#1E2130" }}>
+            <div className="divide-y" style={{ borderColor: "var(--border)" }}>
               {projectEmployees.length === 0 ? (
-                <p className="px-6 py-8 text-sm text-center" style={{ color: "#6B82A8" }}>Nog geen medewerkers toegewezen</p>
+                <p className="px-6 py-8 text-sm text-center" style={{ color: "var(--muted)" }}>Nog geen medewerkers toegewezen</p>
               ) : (
                 projectEmployees.map((pe) => (
                   <div key={pe.id} className="px-6 py-4 flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium" style={{ color: "#F4F6FA" }}>{pe.employee?.name || "Onbekend"}</p>
-                      <p className="text-xs mt-0.5" style={{ color: "#6B82A8" }}>
+                      <p className="text-sm font-medium" style={{ color: "var(--text)" }}>{pe.employee?.name || "Onbekend"}</p>
+                      <p className="text-xs mt-0.5" style={{ color: "var(--muted)" }}>
                         {pe.employee?.role || ""}
                         {pe.role ? ` · ${pe.role}` : ""}
                         {parseFloat(pe.budgetHours || "0") > 0 ? ` · ${formatNumber(pe.budgetHours)} u budget` : ""}
@@ -656,9 +656,9 @@ export function ProjectDetailClient({ project, allEmployees }: Props) {
                     </div>
                     <div className="flex items-center gap-3">
                       <Link href={`/employees/${pe.employee?.id}/edit`}>
-                        <span className="text-xs" style={{ color: "#4B8EFF" }}>Bewerken</span>
+                        <span className="text-xs" style={{ color: "var(--accent-text)" }}>Bewerken</span>
                       </Link>
-                      <button onClick={() => handleRemoveEmployee(pe.id)} style={{ color: "#6B82A8" }} className="hover:text-red-400">
+                      <button onClick={() => handleRemoveEmployee(pe.id)} style={{ color: "var(--muted)" }} className="hover:text-red-400">
                         <Trash2 size={14} />
                       </button>
                     </div>

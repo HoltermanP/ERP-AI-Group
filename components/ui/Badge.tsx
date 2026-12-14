@@ -18,23 +18,23 @@ type BadgeVariant =
   | "gepauzeerd"
 
 const styles: Record<BadgeVariant, { bg: string; color: string }> = {
-  draft: { bg: "#1E2130", color: "#6B82A8" },
-  sent: { bg: "#1A2A4A", color: "#4B8EFF" },
-  accepted: { bg: "#0A2A1A", color: "#2DD68A" },
-  rejected: { bg: "#2A1010", color: "#FF6B6B" },
-  paid: { bg: "#0A2A1A", color: "#2DD68A" },
-  overdue: { bg: "#2A1000", color: "#FF4D1C" },
-  expired: { bg: "#1E1A10", color: "#F5A623" },
-  cancelled: { bg: "#1E1010", color: "#888888" },
-  active: { bg: "#0A2A1A", color: "#2DD68A" },
-  inactive: { bg: "#1E2130", color: "#6B82A8" },
-  prospect: { bg: "#1E2130", color: "#6B82A8" },
-  conversation: { bg: "#1A2A4A", color: "#4B8EFF" },
-  proposal: { bg: "#1E1A10", color: "#F5A623" },
-  customer: { bg: "#0A2A1A", color: "#2DD68A" },
-  concept: { bg: "#1E2130", color: "#6B82A8" },
-  afgerond: { bg: "#0A2A1A", color: "#2DD68A" },
-  gepauzeerd: { bg: "#1E1A10", color: "#F5A623" },
+  draft: { bg: "var(--border)", color: "var(--muted)" },
+  sent: { bg: "var(--accent-soft)", color: "var(--accent-text)" },
+  accepted: { bg: "var(--success-soft)", color: "var(--success)" },
+  rejected: { bg: "var(--danger-soft)", color: "var(--danger)" },
+  paid: { bg: "var(--success-soft)", color: "var(--success)" },
+  overdue: { bg: "var(--cta-soft)", color: "var(--cta)" },
+  expired: { bg: "var(--warning-soft)", color: "var(--warning)" },
+  cancelled: { bg: "var(--neutral-soft)", color: "var(--muted)" },
+  active: { bg: "var(--success-soft)", color: "var(--success)" },
+  inactive: { bg: "var(--border)", color: "var(--muted)" },
+  prospect: { bg: "var(--border)", color: "var(--muted)" },
+  conversation: { bg: "var(--accent-soft)", color: "var(--accent-text)" },
+  proposal: { bg: "var(--warning-soft)", color: "var(--warning)" },
+  customer: { bg: "var(--success-soft)", color: "var(--success)" },
+  concept: { bg: "var(--border)", color: "var(--muted)" },
+  afgerond: { bg: "var(--success-soft)", color: "var(--success)" },
+  gepauzeerd: { bg: "var(--warning-soft)", color: "var(--warning)" },
 }
 
 const labels: Record<string, string> = {
@@ -63,7 +63,7 @@ interface BadgeProps {
 }
 
 export function Badge({ status, className = "" }: BadgeProps) {
-  const style = styles[status as BadgeVariant] || { bg: "#1E2130", color: "#6B82A8" }
+  const style = styles[status as BadgeVariant] || { bg: "var(--border)", color: "var(--muted)" }
   const label = labels[status] || status
 
   return (

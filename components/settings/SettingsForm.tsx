@@ -69,16 +69,16 @@ export function SettingsForm({ profile }: SettingsFormProps) {
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
         <div
-          className="px-4 py-3 rounded-md text-sm"
-          style={{ background: "#2A1010", color: "#FF6B6B", border: "1px solid #FF6B6B20" }}
+          className="px-4 py-3 rounded-lg text-sm"
+          style={{ background: "var(--danger-soft)", color: "var(--danger)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)" }}
         >
           {error}
         </div>
       )}
       {success && (
         <div
-          className="px-4 py-3 rounded-md text-sm"
-          style={{ background: "#0A2A1A", color: "#2DD68A", border: "1px solid #2DD68A20" }}
+          className="px-4 py-3 rounded-lg text-sm"
+          style={{ background: "var(--success-soft)", color: "var(--success)", border: "1px solid color-mix(in srgb, var(--success) 20%, transparent)" }}
         >
           Instellingen opgeslagen
         </div>
@@ -160,12 +160,12 @@ export function SettingsForm({ profile }: SettingsFormProps) {
       </div>
 
       {/* E-mail & huisstijl */}
-      <div className="pt-4 space-y-4" style={{ borderTop: "1px solid #1E2130" }}>
+      <div className="pt-4 space-y-4" style={{ borderTop: "1px solid var(--border)" }}>
         <div>
-          <h3 className="font-semibold text-sm" style={{ color: "#F4F6FA" }}>
+          <h3 className="font-semibold text-sm" style={{ color: "var(--text)" }}>
             E-mail &amp; huisstijl
           </h3>
-          <p className="mt-1 text-xs" style={{ color: "#6B82A8" }}>
+          <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
             Standaardteksten voor het versturen van offertes en facturen per e-mail. Beschikbare
             placeholders:{" "}
             {TEMPLATE_PLACEHOLDERS.map((p) => `{{${p.key}}}`).join(", ")}
@@ -217,7 +217,7 @@ export function SettingsForm({ profile }: SettingsFormProps) {
             style={{ minHeight: "140px" }}
           />
         </div>
-        <p className="text-xs" style={{ color: "#6B82A8" }}>
+        <p className="text-xs" style={{ color: "var(--muted)" }}>
           Lege velden gebruiken automatisch de standaardtekst (zoals getoond als voorbeeldtekst).
           Voor het verzenden per e-mail wordt de tekst per klant ingevuld en kan deze vóór verzending
           nog worden aangepast.

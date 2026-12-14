@@ -23,13 +23,13 @@ export default async function EditEmployeePage({ params }: PageProps) {
           <Button variant="secondary" size="sm"><ArrowLeft size={14} />Terug</Button>
         </Link>
         <div>
-          <h1 className="text-2xl font-bold" style={{ color: "#F4F6FA" }}>{employee.name}</h1>
-          <p className="mt-0.5 text-sm" style={{ color: "#6B82A8" }}>Medewerker bewerken</p>
+          <h1 className="text-2xl font-bold" style={{ color: "var(--text)" }}>{employee.name}</h1>
+          <p className="mt-0.5 text-sm" style={{ color: "var(--muted)" }}>Medewerker bewerken</p>
         </div>
       </div>
       <Card>
         <CardHeader>
-          <h2 className="font-semibold text-sm" style={{ color: "#F4F6FA" }}>Medewerkergegevens</h2>
+          <h2 className="font-semibold text-sm" style={{ color: "var(--text)" }}>Medewerkergegevens</h2>
         </CardHeader>
         <CardBody>
           <EmployeeForm employee={employee} />

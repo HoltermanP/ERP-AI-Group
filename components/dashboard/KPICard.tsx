@@ -9,33 +9,33 @@ interface KPICardProps {
 export function KPICard({ label, value, unit, icon, trend }: KPICardProps) {
   return (
     <div
-      className="rounded-xl p-5"
-      style={{ background: "#111116", border: "1px solid #1E2130" }}
+      className="rounded-2xl p-5"
+      style={{ background: "var(--surface)", border: "1px solid var(--border)", boxShadow: "var(--shadow-card)" }}
     >
       <div className="flex items-start justify-between mb-3">
-        <p style={{ color: "#6B82A8", fontSize: "12px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+        <p style={{ color: "var(--muted)", fontSize: "13px", fontWeight: 500 }}>
           {label}
         </p>
-        {icon && <div style={{ color: "#4B8EFF", opacity: 0.7 }}>{icon}</div>}
+        {icon && <div className="rounded-lg p-2 -mt-1.5 -mr-1" style={{ background: "var(--accent-soft)", color: "var(--accent-text)" }}>{icon}</div>}
       </div>
       <div className="flex items-end gap-1">
         <span
-          className="text-3xl font-bold leading-none"
-          style={{ fontFamily: "'IBM Plex Mono', monospace", color: "#4B8EFF" }}
+          className="text-3xl font-semibold leading-none tracking-tight tabular-nums"
+          style={{ color: "var(--text)" }}
         >
           {value}
         </span>
         {unit && (
           <span
             className="text-sm mb-0.5"
-            style={{ color: "#6B82A8", fontFamily: "'IBM Plex Mono', monospace" }}
+            style={{ color: "var(--muted)" }}
           >
             {unit}
           </span>
         )}
       </div>
       {trend && (
-        <p className="mt-2 text-xs" style={{ color: "#6B82A8" }}>{trend}</p>
+        <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>{trend}</p>
       )}
     </div>
   )

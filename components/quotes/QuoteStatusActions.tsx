@@ -69,7 +69,7 @@ export function QuoteStatusActions({ quote }: QuoteStatusActionsProps) {
           <Button
             variant="primary"
             size="sm"
-            style={{ background: "#0A2A1A", color: "#2DD68A" }}
+            style={{ background: "var(--success-soft)", color: "var(--success)" }}
             onClick={() => handleStatus("accepted")}
             loading={loading === "accepted"}
           >
@@ -100,7 +100,7 @@ export function QuoteStatusActions({ quote }: QuoteStatusActionsProps) {
             Maak factuur
           </Button>
           {!quote.customerId && (
-            <span className="text-xs self-center" style={{ color: "#FF6B6B" }}>
+            <span className="text-xs self-center" style={{ color: "var(--danger)" }}>
               Koppel eerst een klant aan deze offerte.
             </span>
           )}
@@ -113,8 +113,8 @@ export function QuoteStatusActions({ quote }: QuoteStatusActionsProps) {
         title="Factuur vanuit offerte"
         size="md"
       >
-        <div className="space-y-4 text-sm" style={{ color: "#F4F6FA" }}>
-          <p style={{ color: "#6B82A8" }}>
+        <div className="space-y-4 text-sm" style={{ color: "var(--text)" }}>
+          <p style={{ color: "var(--muted)" }}>
             Kies of u het volledige offertebedrag op één factuur zet, of het in gelijke deeltermijnen verdeelt (elk
             met eigen factuurnummer).
           </p>
@@ -126,7 +126,7 @@ export function QuoteStatusActions({ quote }: QuoteStatusActionsProps) {
                 name="inv-mode"
                 checked={installmentMode === "full"}
                 onChange={() => setInstallmentMode("full")}
-                className="accent-[#2D6FE8]"
+                className="accent-[var(--accent)]"
               />
               Volledig bedrag op één factuur
             </label>
@@ -136,7 +136,7 @@ export function QuoteStatusActions({ quote }: QuoteStatusActionsProps) {
                 name="inv-mode"
                 checked={installmentMode === "installments"}
                 onChange={() => setInstallmentMode("installments")}
-                className="accent-[#2D6FE8]"
+                className="accent-[var(--accent)]"
               />
               Deeltermijnen (gelijk verdeeld over het totaal excl. BTW)
             </label>
@@ -154,7 +154,7 @@ export function QuoteStatusActions({ quote }: QuoteStatusActionsProps) {
           )}
 
           {invoiceError && (
-            <p className="text-sm" style={{ color: "#FF6B6B" }}>
+            <p className="text-sm" style={{ color: "var(--danger)" }}>
               {invoiceError}
             </p>
           )}

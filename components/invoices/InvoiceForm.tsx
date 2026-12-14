@@ -102,8 +102,8 @@ export function InvoiceForm({ invoice, preselectedCustomerId, defaultPaymentTerm
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
         <div
-          className="px-4 py-3 rounded-md text-sm"
-          style={{ background: "#2A1010", color: "#FF6B6B", border: "1px solid #FF6B6B20" }}
+          className="px-4 py-3 rounded-lg text-sm"
+          style={{ background: "var(--danger-soft)", color: "var(--danger)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)" }}
         >
           {error}
         </div>
@@ -111,7 +111,7 @@ export function InvoiceForm({ invoice, preselectedCustomerId, defaultPaymentTerm
 
       <Card>
         <CardHeader>
-          <h2 className="font-semibold text-sm" style={{ color: "#F4F6FA" }}>Factuur details</h2>
+          <h2 className="font-semibold text-sm" style={{ color: "var(--text)" }}>Factuur details</h2>
         </CardHeader>
         <CardBody>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -155,7 +155,7 @@ export function InvoiceForm({ invoice, preselectedCustomerId, defaultPaymentTerm
 
       <Card>
         <CardHeader>
-          <h2 className="font-semibold text-sm" style={{ color: "#F4F6FA" }}>Factuurregels</h2>
+          <h2 className="font-semibold text-sm" style={{ color: "var(--text)" }}>Factuurregels</h2>
         </CardHeader>
         <CardBody>
           <QuoteLineEditor
@@ -167,7 +167,7 @@ export function InvoiceForm({ invoice, preselectedCustomerId, defaultPaymentTerm
 
       <Card>
         <CardHeader>
-          <h2 className="font-semibold text-sm" style={{ color: "#F4F6FA" }}>Notities & Voorwaarden</h2>
+          <h2 className="font-semibold text-sm" style={{ color: "var(--text)" }}>Notities & Voorwaarden</h2>
         </CardHeader>
         <CardBody className="space-y-4">
           <Textarea

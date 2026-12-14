@@ -1,17 +1,16 @@
 import type { Metadata } from "next"
-import { Space_Grotesk, IBM_Plex_Mono } from "next/font/google"
+import { Inter, IBM_Plex_Mono } from "next/font/google"
 import { ClerkProvider } from "@clerk/nextjs"
 import "./globals.css"
 
-const spaceGrotesk = Space_Grotesk({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-space-grotesk",
+  variable: "--font-inter",
 })
 
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "600"],
   variable: "--font-ibm-plex-mono",
 })
 
@@ -26,22 +25,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <ClerkProvider>
-      <html
-        lang="nl"
-        className={`${spaceGrotesk.variable} ${ibmPlexMono.variable} h-full`}
-        style={{ background: "#0A0A0B" }}
-      >
-        <body
-          className="min-h-full"
-          style={{
-            background: "#0A0A0B",
-            color: "#F4F6FA",
-            fontFamily: "var(--font-space-grotesk), 'Space Grotesk', sans-serif",
-          }}
-        >
-          {children}
-        </body>
+    <ClerkProvider appearance={{ variables: { colorPrimary: "#3b6fd8" } }}>
+      <html lang="nl" className={`${inter.variable} ${ibmPlexMono.variable} h-full`}>
+        <body className="min-h-full">{children}</body>
       </html>
     </ClerkProvider>
   )

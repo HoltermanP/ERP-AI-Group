@@ -14,8 +14,8 @@ export default async function NewInvoicePage({ searchParams }: PageProps) {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold" style={{ color: "#F4F6FA" }}>Nieuwe factuur</h1>
-        <p className="mt-1 text-sm" style={{ color: "#6B82A8" }}>Maak een nieuwe factuur aan</p>
+        <h1 className="text-2xl font-bold" style={{ color: "var(--text)" }}>Nieuwe factuur</h1>
+        <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>Maak een nieuwe factuur aan</p>
       </div>
       <InvoiceForm
         preselectedCustomerId={customerId ? parseInt(customerId) : undefined}

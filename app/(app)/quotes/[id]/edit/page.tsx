@@ -14,10 +14,10 @@ export default async function EditQuotePage({ params }: PageProps) {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold" style={{ color: "#F4F6FA" }}>
+        <h1 className="text-2xl font-bold" style={{ color: "var(--text)" }}>
           {quote.quoteNumber} bewerken
         </h1>
-        <p className="mt-1 text-sm" style={{ color: "#6B82A8" }}>{quote.title}</p>
+        <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>{quote.title}</p>
       </div>
       <QuoteForm quote={quote} />
     </div>

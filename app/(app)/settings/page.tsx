@@ -10,14 +10,14 @@ export default async function SettingsPage() {
   return (
     <div className="max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold" style={{ color: "#F4F6FA" }}>Instellingen</h1>
-        <p className="mt-1 text-sm" style={{ color: "#6B82A8" }}>
-          Bedrijfsprofiel voor <span style={{ color: "#4B8EFF" }}>AI</span>-Group ERP
+        <h1 className="text-2xl font-bold" style={{ color: "var(--text)" }}>Instellingen</h1>
+        <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
+          Bedrijfsprofiel voor <span style={{ color: "var(--accent-text)" }}>AI</span>-Group ERP
         </p>
       </div>
       <Card>
         <CardHeader>
-          <h2 className="font-semibold text-sm" style={{ color: "#F4F6FA" }}>Bedrijfsgegevens</h2>
+          <h2 className="font-semibold text-sm" style={{ color: "var(--text)" }}>Bedrijfsgegevens</h2>
         </CardHeader>
         <CardBody>
           <SettingsForm profile={profile} />

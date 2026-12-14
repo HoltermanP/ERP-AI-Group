@@ -88,10 +88,10 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold" style={{ color: "#F4F6FA" }}>
-          <span style={{ color: "#4B8EFF" }}>AI</span>-Group ERP
+        <h1 className="text-2xl font-bold" style={{ color: "var(--text)" }}>
+          <span style={{ color: "var(--accent-text)" }}>AI</span>-Group ERP
         </h1>
-        <p className="mt-1 text-sm" style={{ color: "#6B82A8" }}>Overzicht van je bedrijf</p>
+        <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>Overzicht van je bedrijf</p>
       </div>
 
       {/* KPI Cards */}
@@ -130,14 +130,14 @@ export default async function DashboardPage() {
         <Card className="lg:col-span-2">
           <CardHeader>
             <div className="flex items-center justify-between">
-              <h2 className="font-semibold text-base" style={{ color: "#F4F6FA" }}>Projecten die aandacht vragen</h2>
-              <Link href="/projects/insights" className="text-xs" style={{ color: "#4B8EFF" }}>Alle voortgang →</Link>
+              <h2 className="font-semibold text-base" style={{ color: "var(--text)" }}>Projecten die aandacht vragen</h2>
+              <Link href="/projects/insights" className="text-xs" style={{ color: "var(--accent-text)" }}>Alle voortgang →</Link>
             </div>
           </CardHeader>
           <CardBody className="!px-0 !py-0"><ProjectProgressList projects={spotlight} compact /></CardBody>
         </Card>
         <Card>
-          <CardHeader><h2 className="font-semibold text-base" style={{ color: "#F4F6FA" }}>Uren per week</h2></CardHeader>
+          <CardHeader><h2 className="font-semibold text-base" style={{ color: "var(--text)" }}>Uren per week</h2></CardHeader>
           <CardBody><WeeklyHoursChart data={pd.weeklyHours} /></CardBody>
         </Card>
       </div>
@@ -146,29 +146,29 @@ export default async function DashboardPage() {
         {/* Recent contacts */}
         <Card className="lg:col-span-1">
           <CardHeader>
-            <h2 className="font-semibold text-base" style={{ color: "#F4F6FA" }}>
+            <h2 className="font-semibold text-base" style={{ color: "var(--text)" }}>
               Laatste contactmomenten
             </h2>
           </CardHeader>
           <CardBody className="!px-0 !py-0">
             {data.recentContacts.length === 0 ? (
-              <div className="px-6 py-8 text-center" style={{ color: "#6B82A8" }}>
+              <div className="px-6 py-8 text-center" style={{ color: "var(--muted)" }}>
                 <p className="text-sm">Geen contactmomenten</p>
               </div>
             ) : (
-              <div className="divide-y" style={{ borderColor: "#1E2130" }}>
+              <div className="divide-y" style={{ borderColor: "var(--border)" }}>
                 {data.recentContacts.map((contact) => (
                   <div key={contact.id} className="px-6 py-3">
                     <div className="flex items-start justify-between">
                       <div className="min-w-0">
-                        <p className="text-sm font-medium truncate" style={{ color: "#F4F6FA" }}>
+                        <p className="text-sm font-medium truncate" style={{ color: "var(--text)" }}>
                           {contact.subject}
                         </p>
-                        <p className="text-xs mt-0.5" style={{ color: "#6B82A8" }}>
+                        <p className="text-xs mt-0.5" style={{ color: "var(--muted)" }}>
                           {contact.customer?.companyName} · {contact.type}
                         </p>
                       </div>
-                      <p className="text-xs ml-2 shrink-0" style={{ color: "#6B82A8" }}>
+                      <p className="text-xs ml-2 shrink-0" style={{ color: "var(--muted)" }}>
                         {formatDate(contact.contactDate)}
                       </p>
                     </div>
@@ -182,34 +182,34 @@ export default async function DashboardPage() {
         {/* Upcoming due invoices */}
         <Card className="lg:col-span-1">
           <CardHeader>
-            <h2 className="font-semibold text-base" style={{ color: "#F4F6FA" }}>
+            <h2 className="font-semibold text-base" style={{ color: "var(--text)" }}>
               Facturen bijna verlopen
             </h2>
           </CardHeader>
           <CardBody className="!px-0 !py-0">
             {data.upcomingDue.length === 0 ? (
-              <div className="px-6 py-8 text-center" style={{ color: "#6B82A8" }}>
+              <div className="px-6 py-8 text-center" style={{ color: "var(--muted)" }}>
                 <p className="text-sm">Geen verlopende facturen</p>
               </div>
             ) : (
-              <div className="divide-y" style={{ borderColor: "#1E2130" }}>
+              <div className="divide-y" style={{ borderColor: "var(--border)" }}>
                 {data.upcomingDue.map((invoice) => (
                   <Link key={invoice.id} href={`/invoices/${invoice.id}`}>
-                    <div className="px-6 py-3 hover:bg-[#111116] transition-colors cursor-pointer">
+                    <div className="px-6 py-3 hover:bg-[var(--hover)] transition-colors cursor-pointer">
                       <div className="flex items-center justify-between">
                         <div className="min-w-0">
-                          <p className="text-sm font-medium truncate" style={{ color: "#F4F6FA" }}>
+                          <p className="text-sm font-medium truncate" style={{ color: "var(--text)" }}>
                             {invoice.invoiceNumber}
                           </p>
-                          <p className="text-xs mt-0.5" style={{ color: "#6B82A8" }}>
+                          <p className="text-xs mt-0.5" style={{ color: "var(--muted)" }}>
                             {invoice.customer?.companyName}
                           </p>
                         </div>
                         <div className="text-right ml-2">
-                          <p className="text-sm font-mono font-bold" style={{ color: "#FF4D1C" }}>
+                          <p className="text-sm font-mono font-bold" style={{ color: "var(--cta)" }}>
                             {formatCurrency(invoice.total)}
                           </p>
-                          <p className="text-xs" style={{ color: "#6B82A8" }}>
+                          <p className="text-xs" style={{ color: "var(--muted)" }}>
                             {formatDate(invoice.dueDate)}
                           </p>
                         </div>
@@ -225,31 +225,31 @@ export default async function DashboardPage() {
         {/* Pending quotes */}
         <Card className="lg:col-span-1">
           <CardHeader>
-            <h2 className="font-semibold text-base" style={{ color: "#F4F6FA" }}>
+            <h2 className="font-semibold text-base" style={{ color: "var(--text)" }}>
               Offertes die wachten op acceptatie
             </h2>
           </CardHeader>
           <CardBody className="!px-0 !py-0">
             {data.pendingQuotes.length === 0 ? (
-              <div className="px-6 py-8 text-center" style={{ color: "#6B82A8" }}>
+              <div className="px-6 py-8 text-center" style={{ color: "var(--muted)" }}>
                 <p className="text-sm">Geen openstaande offertes</p>
               </div>
             ) : (
-              <div className="divide-y" style={{ borderColor: "#1E2130" }}>
+              <div className="divide-y" style={{ borderColor: "var(--border)" }}>
                 {data.pendingQuotes.map((quote) => (
                   <Link key={quote.id} href={`/quotes/${quote.id}`}>
-                    <div className="px-6 py-3 hover:bg-[#111116] transition-colors cursor-pointer">
+                    <div className="px-6 py-3 hover:bg-[var(--hover)] transition-colors cursor-pointer">
                       <div className="flex items-center justify-between">
                         <div className="min-w-0">
-                          <p className="text-sm font-medium truncate" style={{ color: "#F4F6FA" }}>
+                          <p className="text-sm font-medium truncate" style={{ color: "var(--text)" }}>
                             {quote.quoteNumber}
                           </p>
-                          <p className="text-xs mt-0.5" style={{ color: "#6B82A8" }}>
+                          <p className="text-xs mt-0.5" style={{ color: "var(--muted)" }}>
                             {quote.customer?.companyName}
                           </p>
                         </div>
                         <div className="text-right ml-2">
-                          <p className="text-sm font-mono font-bold" style={{ color: "#4B8EFF" }}>
+                          <p className="text-sm font-mono font-bold" style={{ color: "var(--accent-text)" }}>
                             {formatCurrency(quote.total)}
                           </p>
                           <Badge status={quote.status || "draft"} />

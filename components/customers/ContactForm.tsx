@@ -59,8 +59,8 @@ export function ContactForm({ customerId, onSuccess }: ContactFormProps) {
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
         <div
-          className="px-4 py-3 rounded-md text-sm"
-          style={{ background: "#2A1010", color: "#FF6B6B", border: "1px solid #FF6B6B20" }}
+          className="px-4 py-3 rounded-lg text-sm"
+          style={{ background: "var(--danger-soft)", color: "var(--danger)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)" }}
         >
           {error}
         </div>

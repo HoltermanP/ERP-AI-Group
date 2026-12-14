@@ -18,14 +18,14 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center font-semibold rounded-md transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+    "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
 
   const variants = {
-    primary: "bg-[#2D6FE8] text-white hover:bg-[#1d5fd8]",
-    cta: "bg-[#FF4D1C] text-white hover:bg-[#e03b0a]",
-    secondary: "bg-[#16161C] text-[#F4F6FA] border border-[#1E2130] hover:bg-[#1E2130]",
-    ghost: "text-[#6B82A8] hover:text-[#F4F6FA] hover:bg-[#111116]",
-    danger: "bg-[#2A1010] text-[#FF6B6B] border border-[#FF6B6B]/20 hover:bg-[#3A1515]",
+    primary: "bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]",
+    cta: "bg-[var(--cta)] text-white hover:bg-[var(--cta-hover)]",
+    secondary: "bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] hover:bg-[var(--hover)]",
+    ghost: "text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--hover)]",
+    danger: "bg-[var(--danger-soft)] text-[var(--danger)] border border-[var(--danger)]/20 hover:bg-[var(--danger-soft-hover)]",
   }
 
   const sizes = {

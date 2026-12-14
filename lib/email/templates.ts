@@ -19,6 +19,9 @@ export const TEMPLATE_PLACEHOLDERS = [
   { key: "bedrijf", label: "Uw eigen bedrijfsnaam" },
 ] as const
 
+/** Elke factuur-e-mail gaat in kopie naar dit adres. */
+export const INVOICE_EMAIL_CC = "info@ai-group.nl"
+
 export const DEFAULT_QUOTE_EMAIL_SUBJECT = "Offerte {{nummer}} – {{titel}}"
 
 export const DEFAULT_QUOTE_EMAIL_BODY = `Beste {{contactpersoon}},

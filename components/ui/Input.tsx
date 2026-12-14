@@ -14,31 +14,31 @@ export function Input({ label, error, hint, className = "", id, ...props }: Inpu
       {label && (
         <label
           htmlFor={inputId}
-          style={{ color: "#6B82A8", fontSize: "12px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}
+          style={{ color: "var(--muted)", fontSize: "13px", fontWeight: 500 }}
         >
           {label}
         </label>
       )}
       <input
         id={inputId}
-        className={`w-full px-3 py-2 text-sm rounded-md transition-colors outline-none ${className}`}
+        className={`w-full px-3 py-2 text-sm rounded-lg transition-colors outline-none ${className}`}
         style={{
-          background: "#16161C",
-          border: `1px solid ${error ? "#FF6B6B" : "#1E2130"}`,
-          color: "#F4F6FA",
+          background: "var(--surface)",
+          border: `1px solid ${error ? "var(--danger)" : "var(--border)"}`,
+          color: "var(--text)",
         }}
         onFocus={(e) => {
-          e.currentTarget.style.borderColor = "#2D6FE8"
+          e.currentTarget.style.borderColor = "var(--accent)"
           props.onFocus?.(e)
         }}
         onBlur={(e) => {
-          e.currentTarget.style.borderColor = error ? "#FF6B6B" : "#1E2130"
+          e.currentTarget.style.borderColor = error ? "var(--danger)" : "var(--border)"
           props.onBlur?.(e)
         }}
         {...props}
       />
-      {error && <p style={{ color: "#FF6B6B", fontSize: "12px" }}>{error}</p>}
-      {hint && !error && <p style={{ color: "#6B82A8", fontSize: "12px" }}>{hint}</p>}
+      {error && <p style={{ color: "var(--danger)", fontSize: "12px" }}>{error}</p>}
+      {hint && !error && <p style={{ color: "var(--muted)", fontSize: "12px" }}>{hint}</p>}
     </div>
   )
 }
@@ -57,32 +57,32 @@ export function Textarea({ label, error, hint, className = "", id, ...props }: T
       {label && (
         <label
           htmlFor={inputId}
-          style={{ color: "#6B82A8", fontSize: "12px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}
+          style={{ color: "var(--muted)", fontSize: "13px", fontWeight: 500 }}
         >
           {label}
         </label>
       )}
       <textarea
         id={inputId}
-        className={`w-full px-3 py-2 text-sm rounded-md transition-colors outline-none resize-vertical ${className}`}
+        className={`w-full px-3 py-2 text-sm rounded-lg transition-colors outline-none resize-vertical ${className}`}
         style={{
-          background: "#16161C",
-          border: `1px solid ${error ? "#FF6B6B" : "#1E2130"}`,
-          color: "#F4F6FA",
+          background: "var(--surface)",
+          border: `1px solid ${error ? "var(--danger)" : "var(--border)"}`,
+          color: "var(--text)",
           minHeight: "80px",
         }}
         onFocus={(e) => {
-          e.currentTarget.style.borderColor = "#2D6FE8"
+          e.currentTarget.style.borderColor = "var(--accent)"
           props.onFocus?.(e)
         }}
         onBlur={(e) => {
-          e.currentTarget.style.borderColor = error ? "#FF6B6B" : "#1E2130"
+          e.currentTarget.style.borderColor = error ? "var(--danger)" : "var(--border)"
           props.onBlur?.(e)
         }}
         {...props}
       />
-      {error && <p style={{ color: "#FF6B6B", fontSize: "12px" }}>{error}</p>}
-      {hint && !error && <p style={{ color: "#6B82A8", fontSize: "12px" }}>{hint}</p>}
+      {error && <p style={{ color: "var(--danger)", fontSize: "12px" }}>{error}</p>}
+      {hint && !error && <p style={{ color: "var(--muted)", fontSize: "12px" }}>{hint}</p>}
     </div>
   )
 }
@@ -101,28 +101,28 @@ export function Select({ label, error, options, className = "", id, ...props }: 
       {label && (
         <label
           htmlFor={inputId}
-          style={{ color: "#6B82A8", fontSize: "12px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}
+          style={{ color: "var(--muted)", fontSize: "13px", fontWeight: 500 }}
         >
           {label}
         </label>
       )}
       <select
         id={inputId}
-        className={`w-full px-3 py-2 text-sm rounded-md transition-colors outline-none ${className}`}
+        className={`w-full px-3 py-2 text-sm rounded-lg transition-colors outline-none ${className}`}
         style={{
-          background: "#16161C",
-          border: `1px solid ${error ? "#FF6B6B" : "#1E2130"}`,
-          color: "#F4F6FA",
+          background: "var(--surface)",
+          border: `1px solid ${error ? "var(--danger)" : "var(--border)"}`,
+          color: "var(--text)",
         }}
         {...props}
       >
         {options.map((opt) => (
-          <option key={opt.value} value={opt.value} style={{ background: "#16161C", color: "#F4F6FA" }}>
+          <option key={opt.value} value={opt.value} style={{ background: "var(--surface)", color: "var(--text)" }}>
             {opt.label}
           </option>
         ))}
       </select>
-      {error && <p style={{ color: "#FF6B6B", fontSize: "12px" }}>{error}</p>}
+      {error && <p style={{ color: "var(--danger)", fontSize: "12px" }}>{error}</p>}
     </div>
   )
 }

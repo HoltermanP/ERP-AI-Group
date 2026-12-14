@@ -42,9 +42,9 @@ export function EmployeeForm({ employee }: EmployeeFormProps) {
   }
 
   const inputStyle = {
-    background: "#111116",
-    border: "1px solid #1E2130",
-    color: "#F4F6FA",
+    background: "var(--surface)",
+    border: "1px solid var(--border)",
+    color: "var(--text)",
     borderRadius: "6px",
     padding: "8px 12px",
     fontSize: "14px",
@@ -52,7 +52,7 @@ export function EmployeeForm({ employee }: EmployeeFormProps) {
     outline: "none",
   }
 
-  const labelStyle = { color: "#6B82A8", fontSize: "13px", fontWeight: 500 }
+  const labelStyle = { color: "var(--muted)", fontSize: "13px", fontWeight: 500 }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5 max-w-lg">
@@ -92,7 +92,7 @@ export function EmployeeForm({ employee }: EmployeeFormProps) {
         </select>
       </div>
 
-      {error && <p style={{ color: "#FF6B6B", fontSize: "13px" }}>{error}</p>}
+      {error && <p style={{ color: "var(--danger)", fontSize: "13px" }}>{error}</p>}
 
       <div className="flex gap-3 pt-2">
         <Button type="submit" disabled={saving}>

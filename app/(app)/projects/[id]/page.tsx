@@ -26,19 +26,19 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
           <div className="flex items-center gap-3 flex-wrap">
-            <span className="text-xs font-mono" style={{ color: "#4B8EFF" }}>{project.projectNumber}</span>
-            <h1 className="text-2xl font-bold" style={{ color: "#F4F6FA" }}>{project.name}</h1>
+            <span className="text-xs font-mono" style={{ color: "var(--accent-text)" }}>{project.projectNumber}</span>
+            <h1 className="text-2xl font-bold" style={{ color: "var(--text)" }}>{project.name}</h1>
             <Badge status={project.status || "concept"} />
           </div>
           <div className="flex items-center gap-4 mt-2 flex-wrap">
             {project.customer && (
-              <Link href={`/customers/${project.customer.id}`} className="flex items-center gap-1.5 text-sm" style={{ color: "#6B82A8" }}>
+              <Link href={`/customers/${project.customer.id}`} className="flex items-center gap-1.5 text-sm" style={{ color: "var(--muted)" }}>
                 <Building2 size={13} />
                 {project.customer.companyName}
               </Link>
             )}
             {(project.startDate || project.endDate) && (
-              <span className="flex items-center gap-1.5 text-sm" style={{ color: "#6B82A8" }}>
+              <span className="flex items-center gap-1.5 text-sm" style={{ color: "var(--muted)" }}>
                 <Calendar size={13} />
                 {formatDate(project.startDate)}
                 {project.endDate && ` → ${formatDate(project.endDate)}`}

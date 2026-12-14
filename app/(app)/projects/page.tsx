@@ -57,8 +57,8 @@ export default function ProjectsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold" style={{ color: "#F4F6FA" }}>Projecten</h1>
-          <p className="mt-1 text-sm" style={{ color: "#6B82A8" }}>
+          <h1 className="text-2xl font-bold" style={{ color: "var(--text)" }}>Projecten</h1>
+          <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
             {projects.length} project{projects.length !== 1 ? "en" : ""} totaal
           </p>
         </div>
@@ -72,10 +72,10 @@ export default function ProjectsPage() {
 
       <div className="flex items-center gap-3 flex-wrap">
         <div className="relative flex-1 min-w-[200px] max-w-sm">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "#6B82A8" }} />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--muted)" }} />
           <input
-            className="w-full pl-9 pr-3 py-2 text-sm rounded-md outline-none"
-            style={{ background: "#111116", border: "1px solid #1E2130", color: "#F4F6FA" }}
+            className="w-full pl-9 pr-3 py-2 text-sm rounded-lg outline-none"
+            style={{ background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text)" }}
             placeholder="Zoek op naam, nummer, klant..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -86,11 +86,11 @@ export default function ProjectsPage() {
             <button
               key={s}
               onClick={() => setStatusFilter(s)}
-              className="px-3 py-1.5 text-xs rounded-md font-medium transition-colors"
+              className="px-3 py-1.5 text-xs rounded-lg font-medium transition-colors"
               style={{
-                background: statusFilter === s ? "#2D6FE8" : "#111116",
-                color: statusFilter === s ? "white" : "#6B82A8",
-                border: "1px solid #1E2130",
+                background: statusFilter === s ? "var(--accent)" : "var(--surface)",
+                color: statusFilter === s ? "white" : "var(--muted)",
+                border: "1px solid var(--border)",
               }}
             >
               {statusLabel(s)}
@@ -102,7 +102,7 @@ export default function ProjectsPage() {
       <Card>
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <div className="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin" style={{ borderColor: "#2D6FE8", borderTopColor: "transparent" }} />
+            <div className="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin" style={{ borderColor: "var(--accent)", borderTopColor: "transparent" }} />
           </div>
         ) : filtered.length === 0 ? (
           <EmptyState
@@ -133,13 +133,13 @@ export default function ProjectsPage() {
               {filtered.map((project) => (
                 <Tr key={project.id} onClick={() => (window.location.href = `/projects/${project.id}`)}>
                   <Td>
-                    <span className="font-mono text-xs" style={{ color: "#4B8EFF" }}>{project.projectNumber}</span>
+                    <span className="font-mono text-xs" style={{ color: "var(--accent-text)" }}>{project.projectNumber}</span>
                   </Td>
                   <Td><span className="font-medium">{project.name}</span></Td>
-                  <Td style={{ color: "#6B82A8" }}>{project.customer?.companyName || "-"}</Td>
+                  <Td style={{ color: "var(--muted)" }}>{project.customer?.companyName || "-"}</Td>
                   <Td><Badge status={project.status || "concept"} /></Td>
-                  <Td style={{ fontFamily: "monospace" }}>{formatCurrency(project.budgetRevenue)}</Td>
-                  <Td style={{ color: "#6B82A8" }}>{formatDate(project.startDate)}</Td>
+                  <Td style={{ fontVariantNumeric: "tabular-nums" }}>{formatCurrency(project.budgetRevenue)}</Td>
+                  <Td style={{ color: "var(--muted)" }}>{formatDate(project.startDate)}</Td>
                 </Tr>
               ))}
             </Tbody>

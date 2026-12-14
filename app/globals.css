@@ -1,37 +1,76 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #0A0A0B;
-  --bg-surface: #111116;
-  --bg-surface-2: #16161C;
-  --blue-primary: #2D6FE8;
-  --blue-light: #4B8EFF;
-  --red-cta: #FF4D1C;
-  --navy: #0D1428;
-  --off-white: #F4F6FA;
-  --slate: #6B82A8;
-  --border: #1E2130;
-  --background: #0A0A0B;
-  --foreground: #F4F6FA;
+  color-scheme: light;
+
+  /* vlakken */
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #fafbfc;
+  --hover: #f3f5f8;
+  --border: #e5e8ee;
+
+  /* tekst */
+  --text: #1f2738;
+  --muted: #667085;
+
+  /* accent */
+  --accent: #3b6fd8;
+  --accent-hover: #305dbb;
+  --accent-text: #2f5fc4;
+  --accent-soft: #ebf1fc;
+
+  /* status */
+  --success: #1a7f55;
+  --success-soft: #e7f5ee;
+  --warning: #96650a;
+  --warning-soft: #fcf3de;
+  --danger: #c23b40;
+  --danger-soft: #fcedee;
+  --danger-soft-hover: #f9e0e1;
+  --cta: #c2491f;
+  --cta-hover: #a83d17;
+  --cta-soft: #fdeee7;
+  --neutral-soft: #eef0f4;
+
+  --overlay: rgba(31, 39, 56, 0.35);
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.04);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
 }
 
 html, body {
-  background: #0A0A0B;
-  color: #F4F6FA;
-  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #111116; }
-::-webkit-scrollbar-thumb { background: #1E2130; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #2D3550; }
+input, select, textarea, button {
+  font-family: inherit;
+}
+
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d5dae3; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #bcc3d0; }

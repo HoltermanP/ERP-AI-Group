@@ -26,8 +26,8 @@ export function Tbody({ children }: { children: React.ReactNode }) {
 export function Th({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <th
-      className={`px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider ${className}`}
-      style={{ background: "#111116", color: "#6B82A8", borderBottom: "1px solid #1E2130" }}
+      className={`px-4 py-3 text-left text-xs font-medium ${className}`}
+      style={{ background: "var(--surface-2)", color: "var(--muted)", borderBottom: "1px solid var(--border)" }}
     >
       {children}
     </th>
@@ -51,10 +51,10 @@ export function Tr({
   return (
     <tr
       className={`transition-colors ${clickable ? "cursor-pointer" : ""} ${className}`}
-      style={{ borderBottom: "1px solid #1E2130" }}
+      style={{ borderBottom: "1px solid var(--border)" }}
       onClick={handleClick}
       onMouseEnter={(e) => {
-        if (clickable) (e.currentTarget as HTMLElement).style.background = "#111116"
+        if (clickable) (e.currentTarget as HTMLElement).style.background = "var(--hover)"
       }}
       onMouseLeave={(e) => {
         if (clickable) (e.currentTarget as HTMLElement).style.background = "transparent"
@@ -67,7 +67,7 @@ export function Tr({
 
 export function Td({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   return (
-    <td className={`px-4 py-3 text-sm ${className}`} style={{ color: "#F4F6FA", ...style }}>
+    <td className={`px-4 py-3 text-sm ${className}`} style={{ color: "var(--text)", ...style }}>
       {children}
     </td>
   )
@@ -86,9 +86,9 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center justify-center py-16 px-4 text-center">
-      {icon && <div className="mb-4 opacity-40" style={{ color: "#4B8EFF" }}>{icon}</div>}
-      <h3 className="text-lg font-semibold mb-1" style={{ color: "#F4F6FA" }}>{title}</h3>
-      {description && <p className="text-sm mb-4" style={{ color: "#6B82A8" }}>{description}</p>}
+      {icon && <div className="mb-4 opacity-40" style={{ color: "var(--accent-text)" }}>{icon}</div>}
+      <h3 className="text-lg font-semibold mb-1" style={{ color: "var(--text)" }}>{title}</h3>
+      {description && <p className="text-sm mb-4" style={{ color: "var(--muted)" }}>{description}</p>}
       {action}
     </div>
   )

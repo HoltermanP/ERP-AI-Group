@@ -11,7 +11,7 @@ import { getCompanyProfile } from "@/lib/actions/company"
 import { QuotePDF } from "@/components/pdf/QuotePDF"
 import { InvoicePDF } from "@/components/pdf/InvoicePDF"
 import { sendMail } from "@/lib/email/mailer"
-import { buildEmailHtml, buildEmailText } from "@/lib/email/templates"
+import { buildEmailHtml, buildEmailText, INVOICE_EMAIL_CC } from "@/lib/email/templates"
 
 export interface SendDocumentEmailInput {
   to: string
@@ -119,6 +119,7 @@ export async function sendInvoiceEmail(
 
     await sendMail({
       to: input.to.trim(),
+      cc: INVOICE_EMAIL_CC,
       subject: input.subject.trim(),
       html: buildEmailHtml({ bodyText: input.body, company, subject: input.subject.trim() }),
       text: buildEmailText(input.body, company),
@@ -138,7 +139,7 @@ export async function sendInvoiceEmail(
     await logEmailContact(
       invoice.customerId,
       `Factuur ${invoice.invoiceNumber} verzonden per e-mail`,
-      `Aan: ${input.to.trim()}\nOnderwerp: ${input.subject.trim()}\n\n${input.body.trim()}`
+      `Aan: ${input.to.trim()}\nCC: ${INVOICE_EMAIL_CC}\nOnderwerp: ${input.subject.trim()}\n\n${input.body.trim()}`
     )
 
     revalidatePath(`/invoices/${invoiceId}`)

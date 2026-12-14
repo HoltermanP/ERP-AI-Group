@@ -16,8 +16,8 @@ export default async function QuotesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold" style={{ color: "#F4F6FA" }}>Offertes</h1>
-          <p className="mt-1 text-sm" style={{ color: "#6B82A8" }}>
+          <h1 className="text-2xl font-bold" style={{ color: "var(--text)" }}>Offertes</h1>
+          <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
             {quotes.length} offerte{quotes.length !== 1 ? "s" : ""} totaal
           </p>
         </div>
@@ -61,7 +61,7 @@ export default async function QuotesPage() {
               {quotes.map((quote) => (
                 <Tr key={quote.id} href={`/quotes/${quote.id}`}>
                   <Td>
-                    <span className="font-mono text-xs font-semibold" style={{ color: "#4B8EFF" }}>
+                    <span className="font-mono text-xs font-semibold" style={{ color: "var(--accent-text)" }}>
                       {quote.quoteNumber}
                     </span>
                   </Td>
@@ -71,8 +71,8 @@ export default async function QuotesPage() {
                   <Td>
                     <span className="font-mono font-semibold">{formatCurrency(quote.total)}</span>
                   </Td>
-                  <Td style={{ color: "#6B82A8" }}>{quote.validUntil ? formatDate(quote.validUntil) : "-"}</Td>
-                  <Td style={{ color: "#6B82A8" }}>{formatDate(quote.createdAt)}</Td>
+                  <Td style={{ color: "var(--muted)" }}>{quote.validUntil ? formatDate(quote.validUntil) : "-"}</Td>
+                  <Td style={{ color: "var(--muted)" }}>{formatDate(quote.createdAt)}</Td>
                 </Tr>
               ))}
             </Tbody>

@@ -35,12 +35,12 @@ export default async function QuoteDetailPage({ params }: PageProps) {
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold font-mono" style={{ color: "#F4F6FA" }}>
+            <h1 className="text-2xl font-bold font-mono" style={{ color: "var(--text)" }}>
               {quote.quoteNumber}
             </h1>
             <Badge status={quote.status || "draft"} />
           </div>
-          <p className="mt-1 text-sm" style={{ color: "#6B82A8" }}>{quote.title}</p>
+          <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>{quote.title}</p>
         </div>
         <div className="flex gap-2 flex-wrap">
           <SendEmailModal
@@ -67,42 +67,42 @@ export default async function QuoteDetailPage({ params }: PageProps) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Card>
           <CardHeader>
-            <h2 className="font-semibold text-sm" style={{ color: "#F4F6FA" }}>Klantgegevens</h2>
+            <h2 className="font-semibold text-sm" style={{ color: "var(--text)" }}>Klantgegevens</h2>
           </CardHeader>
           <CardBody className="space-y-1 text-sm">
-            <p className="font-semibold" style={{ color: "#F4F6FA" }}>{quote.customer?.companyName}</p>
+            <p className="font-semibold" style={{ color: "var(--text)" }}>{quote.customer?.companyName}</p>
             {quote.customer?.contactName && (
-              <p style={{ color: "#6B82A8" }}>{quote.customer.contactName}</p>
+              <p style={{ color: "var(--muted)" }}>{quote.customer.contactName}</p>
             )}
-            {quote.customer?.address && <p style={{ color: "#6B82A8" }}>{quote.customer.address}</p>}
+            {quote.customer?.address && <p style={{ color: "var(--muted)" }}>{quote.customer.address}</p>}
             {(quote.customer?.postalCode || quote.customer?.city) && (
-              <p style={{ color: "#6B82A8" }}>
+              <p style={{ color: "var(--muted)" }}>
                 {quote.customer.postalCode} {quote.customer.city}
               </p>
             )}
-            {quote.customer?.email && <p style={{ color: "#4B8EFF" }}>{quote.customer.email}</p>}
+            {quote.customer?.email && <p style={{ color: "var(--accent-text)" }}>{quote.customer.email}</p>}
           </CardBody>
         </Card>
 
         <Card>
           <CardHeader>
-            <h2 className="font-semibold text-sm" style={{ color: "#F4F6FA" }}>Offerte details</h2>
+            <h2 className="font-semibold text-sm" style={{ color: "var(--text)" }}>Offerte details</h2>
           </CardHeader>
           <CardBody className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <span style={{ color: "#6B82A8" }}>Offertedatum</span>
-              <span style={{ color: "#F4F6FA" }}>{formatDate(quote.createdAt)}</span>
+              <span style={{ color: "var(--muted)" }}>Offertedatum</span>
+              <span style={{ color: "var(--text)" }}>{formatDate(quote.createdAt)}</span>
             </div>
             {quote.validUntil && (
               <div className="flex justify-between">
-                <span style={{ color: "#6B82A8" }}>Geldig tot</span>
-                <span style={{ color: "#F4F6FA" }}>{formatDate(quote.validUntil)}</span>
+                <span style={{ color: "var(--muted)" }}>Geldig tot</span>
+                <span style={{ color: "var(--text)" }}>{formatDate(quote.validUntil)}</span>
               </div>
             )}
             {quote.pdfUrl && (
               <div className="flex justify-between items-center">
-                <span style={{ color: "#6B82A8" }}>PDF</span>
-                <a href={quote.pdfUrl} target="_blank" rel="noopener" style={{ color: "#4B8EFF" }}>
+                <span style={{ color: "var(--muted)" }}>PDF</span>
+                <a href={quote.pdfUrl} target="_blank" rel="noopener" style={{ color: "var(--accent-text)" }}>
                   <FileDown size={14} className="inline mr-1" />
                   Downloaden
                 </a>
@@ -115,7 +115,7 @@ export default async function QuoteDetailPage({ params }: PageProps) {
       {/* Lines */}
       <Card>
         <CardHeader>
-          <h2 className="font-semibold text-sm" style={{ color: "#F4F6FA" }}>Offerteregels</h2>
+          <h2 className="font-semibold text-sm" style={{ color: "var(--text)" }}>Offerteregels</h2>
         </CardHeader>
         <CardBody className="!px-0 !pb-0">
           <Table>
@@ -137,7 +137,7 @@ export default async function QuoteDetailPage({ params }: PageProps) {
                   <Td>{line.unit}</Td>
                   <Td className="font-mono">{formatCurrency(line.unitPrice)}</Td>
                   <Td>{line.btwPercentage}%</Td>
-                  <Td className="text-right font-mono font-semibold" style={{ color: "#4B8EFF" }}>
+                  <Td className="text-right font-mono font-semibold" style={{ color: "var(--accent-text)" }}>
                     {formatCurrency(line.lineTotal)}
                   </Td>
                 </Tr>
@@ -149,19 +149,19 @@ export default async function QuoteDetailPage({ params }: PageProps) {
           <div className="px-6 py-4 flex justify-end">
             <div className="w-64 space-y-2 text-sm">
               <div className="flex justify-between">
-                <span style={{ color: "#6B82A8" }}>Subtotaal</span>
-                <span className="font-mono" style={{ color: "#F4F6FA" }}>{formatCurrency(quote.subtotal)}</span>
+                <span style={{ color: "var(--muted)" }}>Subtotaal</span>
+                <span className="font-mono" style={{ color: "var(--text)" }}>{formatCurrency(quote.subtotal)}</span>
               </div>
               <div className="flex justify-between">
-                <span style={{ color: "#6B82A8" }}>BTW ({quote.btwPercentage}%)</span>
-                <span className="font-mono" style={{ color: "#F4F6FA" }}>{formatCurrency(quote.btwAmount)}</span>
+                <span style={{ color: "var(--muted)" }}>BTW ({quote.btwPercentage}%)</span>
+                <span className="font-mono" style={{ color: "var(--text)" }}>{formatCurrency(quote.btwAmount)}</span>
               </div>
               <div
                 className="flex justify-between text-base font-bold pt-2"
-                style={{ borderTop: "1px solid #1E2130" }}
+                style={{ borderTop: "1px solid var(--border)" }}
               >
-                <span style={{ color: "#F4F6FA" }}>Totaal</span>
-                <span className="font-mono" style={{ color: "#4B8EFF" }}>{formatCurrency(quote.total)}</span>
+                <span style={{ color: "var(--text)" }}>Totaal</span>
+                <span className="font-mono" style={{ color: "var(--accent-text)" }}>{formatCurrency(quote.total)}</span>
               </div>
             </div>
           </div>
@@ -174,14 +174,14 @@ export default async function QuoteDetailPage({ params }: PageProps) {
           <CardBody className="space-y-3 text-sm">
             {quote.notes && (
               <div>
-                <p className="font-semibold mb-1" style={{ color: "#6B82A8" }}>Notities</p>
-                <p style={{ color: "#F4F6FA" }}>{quote.notes}</p>
+                <p className="font-semibold mb-1" style={{ color: "var(--muted)" }}>Notities</p>
+                <p style={{ color: "var(--text)" }}>{quote.notes}</p>
               </div>
             )}
             {quote.terms && (
               <div>
-                <p className="font-semibold mb-1" style={{ color: "#6B82A8" }}>Betalingsvoorwaarden</p>
-                <p style={{ color: "#F4F6FA" }}>{quote.terms}</p>
+                <p className="font-semibold mb-1" style={{ color: "var(--muted)" }}>Betalingsvoorwaarden</p>
+                <p style={{ color: "var(--text)" }}>{quote.terms}</p>
               </div>
             )}
           </CardBody>

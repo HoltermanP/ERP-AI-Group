@@ -42,6 +42,7 @@ export interface MailAttachment {
 
 export async function sendMail(options: {
   to: string
+  cc?: string
   subject: string
   html: string
   text: string
@@ -58,6 +59,7 @@ export async function sendMail(options: {
   await transport.sendMail({
     from,
     to: options.to,
+    cc: options.cc,
     subject: options.subject,
     html: options.html,
     text: options.text,
