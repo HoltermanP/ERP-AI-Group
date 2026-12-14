@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/Button"
 import { markInvoicePaid, updateInvoiceStatus } from "@/lib/actions/invoices"
 import type { Invoice } from "@/lib/db/schema"
-import { CheckCircle, Send, XCircle } from "lucide-react"
+import { CheckCircle, XCircle } from "lucide-react"
 
 interface InvoiceStatusActionsProps {
   invoice: Invoice
@@ -28,17 +28,6 @@ export function InvoiceStatusActions({ invoice }: InvoiceStatusActionsProps) {
 
   return (
     <div className="flex gap-2 flex-wrap">
-      {invoice.status === "draft" && (
-        <Button
-          variant="primary"
-          size="sm"
-          onClick={() => handleStatus("sent")}
-          loading={loading === "sent"}
-        >
-          <Send size={14} />
-          Verzenden
-        </Button>
-      )}
       {(invoice.status === "sent" || invoice.status === "overdue") && (
         <>
           <Button
